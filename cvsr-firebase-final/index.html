@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CV Sumber Rizki">
+<meta name="theme-color" content="#1C5FA8">
+<title>CV Sumber Rizki</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--b:#1C5FA8;--bL:#EBF3FC;--o:#EF7C20;--oL:#FFF0E5;--g:#22A65C;--gL:#E5F7ED;--r:#D93B3B;--rL:#FBEAEA;--bg:#EBF3FC;--w:#fff;--t:#1A2B4A;--m:#7A8BAA;--br:#D6E4F5}
+body{background:var(--bg);min-height:100vh;overflow-x:hidden}
+#ls{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb{background:var(--w);border-radius:24px;padding:40px 28px;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(28,95,168,.15);text-align:center}
+.lb .ico{font-size:48px;margin-bottom:12px}.lb h1{font-size:20px;font-weight:900;color:var(--t);margin-bottom:4px}.lb p{font-size:13px;color:var(--m);margin-bottom:24px}
+#sync-bar{position:fixed;top:0;left:0;right:0;background:var(--o);color:#fff;text-align:center;padding:8px;font-size:12px;font-weight:700;z-index:500;display:none}
+#app{display:none;flex-direction:column;min-height:100vh}
+@media(min-width:700px){#app{flex-direction:row}}
+aside{display:none}
+@media(min-width:700px){aside{display:flex;flex-direction:column;width:210px;background:var(--w);border-right:1px solid var(--br);flex-shrink:0}}
+.la{padding:16px;border-bottom:1px solid var(--br)}.la .an{font-size:14px;font-weight:900;color:var(--t)}.la .as{font-size:11px;color:var(--m);margin-top:2px}
+.ni{display:flex;align-items:center;gap:9px;padding:12px 16px;cursor:pointer;color:var(--m);font-size:13px;border:none;background:transparent;width:100%;text-align:left;border-left:3px solid transparent}
+.ni:hover{color:var(--t);background:var(--bL)}.ni.active{color:var(--b);background:var(--bL);border-left-color:var(--b);font-weight:700}
+.nb{margin-top:auto;padding:12px 16px;border-top:1px solid var(--br)}.nd{font-size:11px;color:var(--m);line-height:1.5}
+.lo{background:none;border:none;color:var(--r);font-size:12px;cursor:pointer;font-weight:600;margin-top:5px;display:block}
+main{flex:1;overflow-y:auto;background:var(--bg);padding:16px 16px 100px}
+@media(min-width:700px){main{padding:20px 24px 24px}}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--w);border-top:1px solid var(--br);display:flex;z-index:100;box-shadow:0 -2px 12px rgba(28,95,168,.08);padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){.bnav{display:none}}
+.bnav button{flex:1;padding:10px 4px 12px;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.bnav button .bni{font-size:22px}.bnav button .bnl{font-size:10px;color:var(--m);font-weight:500}
+.bnav button.active .bnl{color:var(--b);font-weight:700}
+.bnav button.active::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:3px;background:var(--b);border-radius:0 0 4px 4px}
+.scr{display:none}.scr.active{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.pt{font-size:20px;font-weight:900;color:var(--t)}.ps{font-size:12px;color:var(--m);margin-top:2px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.sg{grid-template-columns:repeat(4,1fr)}}
+.sc{background:var(--w);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(28,95,168,.07)}
+.sc .si{font-size:20px;margin-bottom:6px}.sc .sl{font-size:11px;color:var(--m);font-weight:600;margin-bottom:4px}.sc .sv{font-size:16px;font-weight:800}
+.card{background:var(--w);border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(28,95,168,.07);margin-bottom:14px}
+.ct{font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
+.tc{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.tc{grid-template-columns:1fr 1fr}}
+.t3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.qb{background:var(--w);border:1.5px solid var(--br);border-radius:12px;padding:14px 8px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(28,95,168,.07)}
+.qb:active{background:var(--bL)}.qb .qi{font-size:28px;margin-bottom:6px}.qb .ql{font-size:12px;font-weight:700;color:var(--t)}.qb .qs{font-size:10px;color:var(--m);margin-top:2px}
+.cbar{display:flex;align-items:flex-end;gap:4px;height:65px}.cbw{flex:1;display:flex;flex-direction:column;align-items:center}.cbr{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;font-size:11px;font-weight:700;color:var(--m);padding:0 6px 8px;border-bottom:1px solid var(--br);white-space:nowrap}
+td{padding:10px 6px;border-bottom:1px solid var(--br);font-size:12px;vertical-align:middle}
+tr:last-child td{border:none}
+.tag{display:inline-block;border-radius:5px;font-size:10px;padding:3px 7px;font-weight:700;color:#fff}
+.tb{background:var(--b)}.to{background:var(--o)}.tg2{background:var(--g)}.tr3{background:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;gap:5px;min-height:44px}
+.bb{background:var(--b);color:#fff}.bo{background:var(--o);color:#fff}.br2{background:var(--r);color:#fff}.bg2{background:var(--g);color:#fff}
+.bh{background:#EEF1F8;color:var(--t)}.bout{background:var(--w);color:var(--b);border:1.5px solid var(--b)}
+.bsm{padding:8px 13px;font-size:12px;min-height:36px}
+.bdel{background:none;border:none;color:var(--r);font-size:12px;cursor:pointer;font-weight:600;padding:4px;min-height:auto}
+.tabs{display:flex;background:#E0EAF6;border-radius:10px;padding:3px;margin-bottom:14px;gap:2px;overflow-x:auto}
+.tab{padding:9px 14px;border-radius:8px;border:none;background:transparent;color:var(--m);font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
+.tab.active{background:var(--w);color:var(--b);font-weight:700}
+label{font-size:13px;font-weight:600;color:var(--m);display:block;margin-bottom:5px}
+input,select{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--br);font-size:16px;color:var(--t);background:#fff;outline:none;font-family:inherit;appearance:none;margin-bottom:12px;min-height:48px}
+input:focus,select:focus{border-color:var(--b)}
+input[type=checkbox]{width:20px;height:20px;min-height:auto;margin:0 8px 0 0;cursor:pointer;accent-color:var(--b);appearance:auto;flex-shrink:0;vertical-align:middle}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--r);font-size:12px;margin:-9px 0 10px;display:none}.err.on{display:block}
+.ib{border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;margin-bottom:12px}
+.ib-b{background:var(--bL);color:var(--b)}.ib-o{background:var(--oL);color:var(--o)}.ib-g{background:var(--gL);color:var(--g)}.ib-r{background:var(--rL);color:var(--r)}
+.tg2b{flex:1;padding:10px;border-radius:8px;border:none;font-weight:700;font-size:13px;cursor:pointer;background:#E0EAF6;color:var(--m);min-height:40px}
+.tg2b.on{background:var(--b);color:#fff}
+.tr2{display:flex;gap:6px;margin-bottom:12px}
+.ov{position:fixed;inset:0;background:rgba(26,43,74,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.ov{align-items:center}}
+.ov.open{display:flex}
+.modal{background:var(--w);border-radius:24px 24px 0 0;padding:20px 20px 40px;width:100%;max-height:92vh;overflow-y:auto}
+@media(min-width:700px){.modal{border-radius:18px;padding:24px;max-width:560px;max-height:88vh}}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.mh h2{font-size:16px;font-weight:800;color:var(--t)}
+.xb{background:#EEF1F8;border:none;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--m);min-height:36px}
+.salb{background:var(--gL);border-radius:10px;padding:12px 15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.salb span:first-child{color:var(--g);font-weight:700;font-size:13px}.salb span:last-child{color:var(--g);font-weight:900;font-size:18px}
+.totb{background:var(--b);border-radius:12px;padding:16px 18px;margin-bottom:12px}.totb .tl{color:rgba(255,255,255,.55);font-size:11px;margin-bottom:4px}.totb .tv{color:#fff;font-size:22px;font-weight:900}
+.sumb{background:var(--bL);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br);font-size:13px}.sr:last-child{border:none}
+.badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700}
+.bd-b{background:var(--bL);color:var(--b)}.bd-o{background:var(--oL);color:var(--o)}.bd-r{background:var(--rL);color:var(--r)}.bd-g{background:var(--gL);color:var(--g)}
+.cov{position:fixed;inset:0;background:rgba(26,43,74,.5);z-index:300;display:none;align-items:center;justify-content:center;padding:24px}.cov.open{display:flex}
+.cbox{background:var(--w);border-radius:16px;padding:28px;max-width:300px;width:100%;text-align:center}.cbox p{font-size:15px;color:var(--t);margin-bottom:18px;line-height:1.6}
+.krow:active{background:var(--bL)}
+.em2{text-align:center;color:var(--m);padding:24px;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div id="sync-bar" id="sync-bar">⏳ Menyinkronkan data...</div>
+
+<div id="ls">
+  <div class="lb">
+    <div class="ico">🚗</div>
+    <h1>CV Sumber Rizki</h1>
+    <p>Masukkan password untuk masuk</p>
+    <div id="lerr" style="color:var(--r);font-size:12px;margin-bottom:10px;display:none">Password salah. Coba lagi.</div>
+    <input type="password" id="lpw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" style="text-align:center;letter-spacing:4px;font-size:20px">
+    <button class="btn bb" style="width:100%" onclick="doLogin()">Masuk</button>
+    <p style="margin-top:12px;font-size:11px;color:var(--m)">Password default: <b>admin1234</b></p>
+  </div>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="la"><div class="an">🚗 CV Sumber Rizki</div><div class="as">Manajemen Armada & Trip</div></div>
+    <button class="ni active" onclick="goS('beranda')"><span>🏠</span> Beranda</button>
+    <button class="ni" onclick="goS('operasi')"><span>📋</span> Operasi</button>
+    <button class="ni" onclick="goS('keuangan')"><span>💰</span> Keuangan</button>
+    <button class="ni" onclick="goS('gaji')"><span>💵</span> Gaji</button>
+    <button class="ni" onclick="goS('pengaturan')"><span>⚙️</span> Pengaturan</button>
+    <div class="nb"><div class="nd" id="navd"></div><button class="lo" onclick="doLogout()">⏻ Keluar</button></div>
+  </aside>
+  <main>
+    <div id="s-beranda" class="scr active">
+      <div class="ph"><div><div class="pt" style="font-size:17px">Selamat Datang,<br>Pak Ris & Bu Yuni 👋</div><div class="ps" id="hdate"></div></div></div>
+      <div class="sg">
+        <div class="sc"><div class="si">💰</div><div class="sl">Pendapatan Hari Ini</div><div class="sv" style="color:var(--g)" id="b-tr">Rp 0</div></div>
+        <div class="sc"><div class="si">💸</div><div class="sl">Pengeluaran Hari Ini</div><div class="sv" style="color:var(--r)" id="b-te">Rp 0</div></div>
+        <div class="sc"><div class="si">📈</div><div class="sl">Pendapatan Bulan</div><div class="sv" style="color:var(--b)" id="b-mr">Rp 0</div></div>
+        <div class="sc"><div class="si">🏆</div><div class="sl">Laba Bulan Ini</div><div class="sv" style="color:var(--o)" id="b-mp">Rp 0</div></div>
+      </div>
+      <div class="qg">
+        <button class="qb" onclick="openM('m-trip')"><div class="qi">🚗</div><div class="ql">Catat Perjalanan</div><div class="qs">Trip harian</div></button>
+        <button class="qb" onclick="openM('m-rental')"><div class="qi">🔑</div><div class="ql">Catat Sewa</div><div class="qs">Sewa mobil</div></button>
+        <button class="qb" onclick="openM('m-expense')"><div class="qi">💸</div><div class="ql">Pengeluaran</div><div class="qs">BBM, servis</div></button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="ct" style="margin-bottom:0">Ringkasan Bulan Ini</div>
+          <button class="btn bb bsm" onclick="openHomeDtl()">Detail →</button>
+        </div>
+        <div class="t3">
+          <div style="background:var(--gL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--g);font-weight:700;margin-bottom:3px">PENDAPATAN</div><div style="font-size:13px;font-weight:800;color:var(--g)" id="b-msr">Rp 0</div></div>
+          <div style="background:var(--rL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--r);font-weight:700;margin-bottom:3px">PENGELUARAN</div><div style="font-size:13px;font-weight:800;color:var(--r)" id="b-mse">Rp 0</div></div>
+          <div style="background:var(--oL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--o);font-weight:700;margin-bottom:3px">LABA</div><div style="font-size:13px;font-weight:800;color:var(--o)" id="b-msp">Rp 0</div></div>
+        </div>
+      </div>
+      <div class="card"><div class="ct">Laba 7 Hari Terakhir</div><div class="cbar" id="b-chart"></div></div>
+      <div class="card"><div class="ct">Aktivitas Terakhir</div><div id="b-recent"></div></div>
+    </div>
+
+    <div id="s-operasi" class="scr">
+      <div class="ph"><div><div class="pt">Operasi</div><div class="ps">Perjalanan & sewa</div></div></div>
+      <div class="tabs"><button class="tab active" id="ot-trip" onclick="swOp('trip')">🚗 Perjalanan</button><button class="tab" id="ot-rental" onclick="swOp('rental')">🔑 Sewa Mobil</button></div>
+      <div id="op-trip">
+        <button class="btn bb" style="width:100%;margin-bottom:12px" onclick="openM('m-trip')">+ Catat Perjalanan Baru</button>
+        <div class="card"><div class="tscroll"><table><thead><tr><th>Tanggal</th><th>Rute</th><th>Pengemudi</th><th>Pendapatan</th><th>Gaji Supir</th><th></th></tr></thead><tbody id="op-tb"></tbody></table></div></div>
+      </div>
+      <div id="op-rental" style="display:none">
+        <button class="btn bo" style="width:100%;margin-bottom:12px" onclick="openM('m-rental')">+ Catat Sewa Baru</button>
+        <div class="card"><div class="tscroll"><table><thead><tr><th>Periode</th><th>Penyewa</th><th>Pengemudi</th><th>Harga</th><th>Pend. Kita</th><th></th></tr></thead><tbody id="op-rb"></tbody></table></div></div>
+      </div>
+    </div>
+
+    <div id="s-keuangan" class="scr">
+      <div class="ph"><div><div class="pt">Keuangan</div><div class="ps">Laporan & arus kas</div></div><button class="btn br2 bsm" onclick="openM('m-expense')">+ Keluar</button></div>
+      <div id="keu-list">
+        <div class="tabs">
+          <button class="tab active" id="kf-hari" onclick="swKeu('hari')">Hari Ini</button>
+          <button class="tab" id="kf-minggu" onclick="swKeu('minggu')">Mingguan</button>
+          <button class="tab" id="kf-bulan" onclick="swKeu('bulan')">Bulanan</button>
+          <button class="tab" id="kf-custom" onclick="swKeu('custom')">Tanggal</button>
+        </div>
+        <div id="kf-cp" style="display:none;margin-bottom:14px">
+          <div class="fr"><div><label>Dari</label><input type="date" id="kcs"></div><div><label>Sampai</label><input type="date" id="kce"></div></div>
+          <button class="btn bb" style="width:100%" onclick="showKD(ge('kcs').value,ge('kce').value,'Kustom')">Tampilkan</button>
+        </div>
+        <div id="kf-content"></div>
+      </div>
+      <div id="keu-dtl" style="display:none">
+        <button class="btn bh bsm" style="margin-bottom:14px" onclick="backKeu()">← Kembali</button>
+        <div style="font-size:15px;font-weight:800;color:var(--t);margin-bottom:14px" id="kd-lbl"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+          <div class="sc"><div class="sl">Pendapatan</div><div class="sv" style="color:var(--g);font-size:14px" id="kd-rev">Rp 0</div></div>
+          <div class="sc"><div class="sl">Pengeluaran</div><div class="sv" style="color:var(--r);font-size:14px" id="kd-exp">Rp 0</div></div>
+          <div class="sc"><div class="sl">Laba</div><div class="sv" style="color:var(--o);font-size:14px" id="kd-pft">Rp 0</div></div>
+        </div>
+        <div class="card"><div class="ct">Rincian Laba</div>
+          <div class="sr"><span>+ Pendapatan Trip</span><span style="color:var(--g)" id="kd-tr">Rp 0</span></div>
+          <div class="sr"><span>+ Pendapatan Sewa</span><span style="color:var(--g)" id="kd-rr">Rp 0</span></div>
+          <div class="sr"><span>− Gaji Supir</span><span style="color:var(--r)" id="kd-sal">Rp 0</span></div>
+          <div class="sr"><span>− Keluar dari Trip</span><span style="color:var(--r)" id="kd-te">Rp 0</span></div>
+          <div class="sr"><span>− Pengeluaran Umum</span><span style="color:var(--r)" id="kd-ue">Rp 0</span></div>
+        </div>
+        <div class="card"><div class="ct">Pengeluaran Umum</div><div id="kd-el"></div></div>
+        <div class="card"><div class="ct">Semua Transaksi</div><div id="kd-ol"></div></div>
+      </div>
+    </div>
+
+    <div id="s-gaji" class="scr">
+      <div class="ph"><div><div class="pt">Gaji Pengemudi</div><div class="ps">Perhitungan & riwayat</div></div></div>
+      <div class="card"><div class="ct">Hitung Gaji Baru</div><div id="g-dl"></div></div>
+      <div class="card"><div class="ct">Riwayat Gaji</div><div id="g-hl"></div></div>
+    </div>
+
+    <div id="s-pengaturan" class="scr">
+      <div class="ph"><div><div class="pt">Pengaturan</div></div></div>
+      <div class="tabs"><button class="tab active" id="pt-d" onclick="swPeng('d')">👤 Pengemudi</button><button class="tab" id="pt-v" onclick="swPeng('v')">🚗 Armada</button><button class="tab" id="pt-s" onclick="swPeng('s')">🔒 Akun</button></div>
+      <div id="p-d"><button class="btn bb" style="width:100%;margin-bottom:12px" onclick="openM('m-driver')">+ Tambah Pengemudi</button><div class="card"><div id="p-dl"></div></div></div>
+      <div id="p-v" style="display:none"><button class="btn bo" style="width:100%;margin-bottom:12px" onclick="openM('m-vehicle')">+ Tambah Kendaraan</button><div class="card"><div id="p-vl"></div></div></div>
+      <div id="p-s" style="display:none">
+        <div class="card"><div class="ct">Ubah Password</div><label>Password Lama</label><input type="password" id="pw-o" placeholder="••••••••"><label>Password Baru</label><input type="password" id="pw-n" placeholder="••••••••"><label>Konfirmasi</label><input type="password" id="pw-n2" placeholder="••••••••"><button class="btn bb" style="width:100%" onclick="changePw()">Simpan Password</button><div id="pw-msg" style="margin-top:10px;font-size:13px"></div></div>
+        <div class="card" style="margin-top:14px"><div class="ct">Status Sinkronisasi</div><div id="sync-status" class="ib ib-b">Menghubungkan ke database...</div><p style="font-size:12px;color:var(--m);line-height:1.7">Data tersinkron otomatis ke Firebase.<br>Bisa diakses dari HP manapun selama ada internet.</p></div>
+      </div>
+    </div>
+  </main>
+  <nav class="bnav">
+    <button class="active" onclick="goS('beranda')"><span class="bni">🏠</span><span class="bnl">Beranda</span></button>
+    <button onclick="goS('operasi')"><span class="bni">📋</span><span class="bnl">Operasi</span></button>
+    <button onclick="goS('keuangan')"><span class="bni">💰</span><span class="bnl">Keuangan</span></button>
+    <button onclick="goS('gaji')"><span class="bni">💵</span><span class="bnl">Gaji</span></button>
+    <button onclick="goS('pengaturan')"><span class="bni">⚙️</span><span class="bnl">Atur</span></button>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<div class="ov" id="m-trip" onclick="if(event.target===this)closeM('m-trip')">
+  <div class="modal">
+    <div class="mh"><h2 id="trip-mt">Catat Perjalanan 🚗</h2><button class="xb" onclick="closeM('m-trip')">✕</button></div>
+    <input type="hidden" id="t-eid">
+    <label>Pengemudi</label><select id="t-drv"></select>
+    <label>Kendaraan</label><select id="t-vhc"></select>
+    <label>Rute</label>
+    <select id="t-rs" onchange="hRt()" style="margin-bottom:6px"><option value="Belinyu - Pangkalpinang">Belinyu - Pangkalpinang</option><option value="Belinyu - Mentok">Belinyu - Mentok</option><option value="__c">Rute lain...</option></select>
+    <input id="t-rc" placeholder="Isi rute manual" style="display:none">
+    <label>Tanggal</label><input type="date" id="t-dt">
+    <div style="background:var(--bL);border-radius:10px;padding:14px;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--b);margin-bottom:10px">PENDAPATAN</div>
+      <div class="fr"><div><label>Jml Tiket</label><input type="number" id="t-ntk" placeholder="0" oninput="calcTkt()"></div><div><label>Harga/Tiket (Rp)</label><input type="text" id="t-ptk" inputmode="numeric" placeholder="0" oninput="fi(this);calcTkt()"></div></div>
+      <label>Total Pendapatan (Rp) — auto dari tiket atau isi langsung</label>
+      <input type="text" id="t-rev" inputmode="numeric" placeholder="0" oninput="fi(this);calcTS()">
+    </div>
+    <label>Pengeluaran dari hasil (Rp) — opsional</label>
+    <input type="text" id="t-exp" inputmode="numeric" placeholder="0" oninput="fi(this)">
+    <div style="background:var(--gL);border-radius:10px;padding:14px;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--g);margin-bottom:10px">GAJI SUPIR</div>
+      <div class="tr2"><button class="tg2b on" id="ts-p" onclick="swTS('p')">Persentase (%)</button><button class="tg2b" id="ts-f" onclick="swTS('f')">Nominal Tetap (Rp)</button></div>
+      <label id="ts-lbl">Persentase (%)</label>
+      <input type="text" id="t-sv" inputmode="numeric" placeholder="40" oninput="fi(this);calcTS()">
+      <div class="ib ib-g" style="text-align:center;font-size:13px">Gaji Supir: <b id="ts-pv">Rp 0</b></div>
+    </div>
+    <label>Catatan (opsional)</label><input id="t-note" placeholder="Catatan tambahan">
+    <div class="err" id="trip-err"></div>
+    <button class="btn bb" style="width:100%" onclick="saveTrip()">Simpan Perjalanan</button>
+  </div>
+</div>
+
+<div class="ov" id="m-rental" onclick="if(event.target===this)closeM('m-rental')">
+  <div class="modal">
+    <div class="mh"><h2 id="rental-mt">Catat Sewa 🔑</h2><button class="xb" onclick="closeM('m-rental')">✕</button></div>
+    <input type="hidden" id="r-eid">
+    <label>Pengemudi</label><select id="r-drv"></select>
+    <div id="r-vw"><label>Kendaraan</label><select id="r-vhc"></select></div>
+    <div style="margin-bottom:12px"><label style="display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--t);font-weight:600;margin-bottom:0"><input type="checkbox" id="r-tp" onchange="togTP()">Kendaraan pihak ketiga</label></div>
+    <div id="r-tpp" style="display:none;background:var(--oL);border-radius:10px;padding:14px;margin-bottom:12px">
+      <label>Nama Pihak Ketiga</label><input id="r-tpn" placeholder="Cth: Rental Pak Ahmad">
+      <label>Pendapatan Kita (Rp) — opsional</label><input type="text" id="r-tpr" inputmode="numeric" placeholder="0" oninput="fi(this)">
+    </div>
+    <div class="fr"><div><label>Tgl. Mulai</label><input type="date" id="r-s" onchange="updD()"></div><div><label>Tgl. Selesai</label><input type="date" id="r-e" onchange="updD()"></div></div>
+    <div class="ib ib-o" id="r-dur">Durasi sewa: 1 hari</div>
+    <label>Nama Penyewa</label><input id="r-nm" placeholder="Opsional">
+    <label>Harga Total Sewa (Rp)</label><input type="text" id="r-pr" inputmode="numeric" placeholder="0" oninput="fi(this)">
+    <label>Pengeluaran dari hasil (Rp)</label><input type="text" id="r-ex" inputmode="numeric" placeholder="0 (opsional)" oninput="fi(this)">
+    <label>Catatan</label><input id="r-nt" placeholder="Opsional">
+    <div class="err" id="rental-err"></div>
+    <button class="btn bo" style="width:100%" onclick="saveRental()">Simpan Sewa</button>
+  </div>
+</div>
+
+<div class="ov" id="m-expense" onclick="if(event.target===this)closeM('m-expense')">
+  <div class="modal">
+    <div class="mh"><h2>Catat Pengeluaran 💸</h2><button class="xb" onclick="closeM('m-expense')">✕</button></div>
+    <label>Kategori</label><select id="e-cat" onchange="togBBM()"><option>Bahan Bakar</option><option>Servis Rutin</option><option>Perbaikan</option><option>Parkir & Tol</option><option>Cuci Mobil</option><option>Administrasi</option><option>Uang Makan</option><option>Lainnya</option></select>
+    <label>Tanggal</label><input type="date" id="e-dt">
+    <label>Jumlah (Rp)</label><input type="text" id="e-amt" inputmode="numeric" placeholder="0" oninput="fi(this)">
+    <div id="e-litw"><label>Liter (khusus BBM)</label><input type="number" id="e-lit" placeholder="0" step="0.1"></div>
+    <label>Kendaraan (opsional)</label><select id="e-vhc"><option value="">— Tidak terkait —</option></select>
+    <label>Pengemudi (opsional)</label><select id="e-drv"><option value="">— Tidak terkait —</option></select>
+    <label>Catatan (opsional)</label><input id="e-nt" placeholder="Catatan">
+    <div class="err" id="exp-err"></div>
+    <button class="btn br2" style="width:100%" onclick="saveExp()">Simpan Pengeluaran</button>
+  </div>
+</div>
+
+<div class="ov" id="m-driver" onclick="if(event.target===this)closeM('m-driver')">
+  <div class="modal">
+    <div class="mh"><h2 id="d-mt">Tambah Pengemudi</h2><button class="xb" onclick="closeM('m-driver')">✕</button></div>
+    <input type="hidden" id="d-eid">
+    <label>Nama Lengkap</label><input id="d-nm" placeholder="Nama pengemudi">
+    <label>No. Telepon</label><input id="d-ph" placeholder="08xx-xxxx-xxxx" type="tel">
+    <div class="err" id="d-err"></div>
+    <div style="display:flex;gap:10px"><button class="btn bb" style="flex:1" id="d-sb" onclick="saveDrv()">Tambah Pengemudi</button><button class="btn br2 bsm" id="d-db" style="display:none" onclick="delFromEdit('drivers',ge('d-eid').value,'m-driver')">Hapus</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-loan" onclick="if(event.target===this)closeM('m-loan')">
+  <div class="modal">
+    <div class="mh"><h2 id="loan-mt">Pinjaman</h2><button class="xb" onclick="closeM('m-loan')">✕</button></div>
+    <input type="hidden" id="loan-did">
+    <div id="loan-list" style="margin-bottom:16px"></div>
+    <div style="border-top:1px solid var(--br);padding-top:14px"><div class="ct">Tambah Pinjaman Baru</div>
+      <label>Jumlah (Rp)</label><input type="text" id="loan-amt" inputmode="numeric" placeholder="0" oninput="fi(this)">
+      <label>Tanggal</label><input type="date" id="loan-dt">
+      <label>Keterangan</label><input id="loan-nt" placeholder="Cth: Kebutuhan keluarga">
+      <button class="btn bo" style="width:100%" onclick="addLoan()">Tambah Pinjaman</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="m-vehicle" onclick="if(event.target===this)closeM('m-vehicle')">
+  <div class="modal">
+    <div class="mh"><h2 id="v-mt">Tambah Kendaraan</h2><button class="xb" onclick="closeM('m-vehicle')">✕</button></div>
+    <input type="hidden" id="v-eid">
+    <label>Nama Kendaraan</label><input id="v-nm" placeholder="Cth: Kijang Innova">
+    <label>Nomor Plat</label><input id="v-pl" placeholder="Cth: BN 1234 AB">
+    <label>Tipe</label><select id="v-tp"><option>Sedan</option><option selected>MPV</option><option>SUV</option><option>Minibus</option><option>Bus</option><option>Pickup</option><option>Lainnya</option></select>
+    <label>Saldo BBM (Liter)</label><input type="number" id="v-bbm" placeholder="0" step="0.1">
+    <div class="err" id="v-err"></div>
+    <div style="display:flex;gap:10px"><button class="btn bo" style="flex:1" id="v-sb" onclick="saveVhc()">Tambah Kendaraan</button><button class="btn br2 bsm" id="v-db" style="display:none" onclick="delFromEdit('vehicles',ge('v-eid').value,'m-vehicle')">Hapus</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-bbm" onclick="if(event.target===this)closeM('m-bbm')">
+  <div class="modal"><div class="mh"><h2 id="bbm-mt">Riwayat BBM</h2><button class="xb" onclick="closeM('m-bbm')">✕</button></div><div id="bbm-saldo" style="margin-bottom:12px"></div><div id="bbm-hist"></div></div>
+</div>
+
+<div class="ov" id="m-salary" onclick="if(event.target===this)closeM('m-salary')">
+  <div class="modal">
+    <div class="mh"><h2 id="sal-mt">Hitung Gaji</h2><button class="xb" onclick="closeM('m-salary')">✕</button></div>
+    <input type="hidden" id="sal-did">
+    <label style="margin-bottom:8px">Periode</label>
+    <div class="tr2"><button class="tg2b" id="sp-m" onclick="setSP('m')">Minggu Ini</button><button class="tg2b on" id="sp-b" onclick="setSP('b')">Bulan Ini</button><button class="tg2b" id="sp-c" onclick="setSP('c')">Kustom</button></div>
+    <div id="sal-cr" style="display:none"><div class="fr"><div><label>Dari</label><input type="date" id="sal-s" onchange="calcSal()"></div><div><label>Sampai</label><input type="date" id="sal-e" onchange="calcSal()"></div></div></div>
+    <div class="sumb">
+      <div style="font-size:10px;font-weight:700;color:var(--m);margin-bottom:8px" id="sal-pl"></div>
+      <div class="sr"><span id="sal-tl">Trip (0x)</span><span id="sal-tv">Rp 0</span></div>
+      <div class="sr"><span id="sal-rl">Sewa (0x)</span><span id="sal-rv">Rp 0</span></div>
+      <div class="sr"><span style="font-weight:700">Total Pendapatan</span><span style="color:var(--o)" id="sal-tot">Rp 0</span></div>
+    </div>
+    <div id="sal-lb" style="display:none"><div class="sumb"><div style="font-size:10px;font-weight:700;color:var(--m);margin-bottom:8px">PINJAMAN AKTIF</div><div id="sal-ll"></div><div style="margin-top:10px"><label>Potong Pinjaman (Rp)</label><input type="text" id="sal-lc" inputmode="numeric" placeholder="0" oninput="fi(this);calcSal()"></div></div></div>
+    <div class="salb"><span>Gaji dari Trip</span><span id="sal-base">Rp 0</span></div>
+    <label>+ Bonus (Rp)</label><input type="text" id="sal-bon" inputmode="numeric" placeholder="0" oninput="fi(this);calcSal()">
+    <label>− Potongan Lain (Rp)</label><input type="text" id="sal-pot" inputmode="numeric" placeholder="0" oninput="fi(this);calcSal()">
+    <label>Catatan</label><input id="sal-nt" placeholder="Opsional">
+    <div class="totb"><div class="tl">TOTAL GAJI BERSIH</div><div class="tv" id="sal-fin">Rp 0</div></div>
+    <button class="btn bg2" style="width:100%" onclick="finSal()">✓ Finalisasi & Simpan</button>
+  </div>
+</div>
+
+<div class="ov" id="m-sd" onclick="if(event.target===this)closeM('m-sd')"><div class="modal"><div class="mh"><h2>Rincian Gaji</h2><button class="xb" onclick="closeM('m-sd')">✕</button></div><div id="sd-c"></div></div></div>
+<div class="ov" id="m-hd" onclick="if(event.target===this)closeM('m-hd')"><div class="modal"><div class="mh"><h2 id="hd-t">Detail Bulan Ini</h2><button class="xb" onclick="closeM('m-hd')">✕</button></div><div id="hd-sum" style="margin-bottom:14px"></div><div id="hd-con"></div></div></div>
+<div class="cov" id="cov"><div class="cbox"><p id="cmsg">Yakin hapus?</p><div style="display:flex;gap:10px"><button class="btn bh" style="flex:1" onclick="cClose()">Batal</button><button class="btn br2" style="flex:1" id="cok">Hapus</button></div></div></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA3chAmTbnyANeV6Qxl-EW8BVSPM3uiUaE",
+  authDomain: "cv-sumber-rizki.firebaseapp.com",
+  projectId: "cv-sumber-rizki",
+  storageBucket: "cv-sumber-rizki.firebasestorage.app",
+  messagingSenderId: "430126012200",
+  appId: "1:430126012200:web:fbfba1172d4a937d56e21d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// DB structure in Firestore: single doc "data/main" holds all data
+const DATA_REF = doc(db, "cvsr", "main");
+
+let DB = {drivers:[],vehicles:[],trips:[],rentals:[],expenses:[],salaries:[],settings:{password:"admin1234"}};
+let isOnline = false;
+
+// Show sync bar
+function showSync(msg){const b=document.getElementById("sync-bar");b.textContent=msg;b.style.display="block";}
+function hideSync(){document.getElementById("sync-bar").style.display="none";}
+
+// Save to Firestore
+window.sDB = async function(){
+  try{
+    showSync("⏳ Menyimpan...");
+    await setDoc(DATA_REF, DB);
+    hideSync();
+    updateSyncStatus(true);
+  }catch(e){
+    hideSync();
+    showSync("⚠️ Gagal menyimpan — cek koneksi internet");
+    setTimeout(hideSync, 3000);
+  }
+};
+
+// Listen for real-time changes from Firestore
+function startListening(){
+  onSnapshot(DATA_REF, (snap)=>{
+    if(snap.exists()){
+      const data = snap.data();
+      if(!data.settings) data.settings = {password:"admin1234"};
+      data.drivers?.forEach(d=>{if(!d.loans)d.loans=[];});
+      data.vehicles?.forEach(v=>{if(v.bbm_saldo===undefined)v.bbm_saldo=0;});
+      DB = data;
+      isOnline = true;
+      updateSyncStatus(true);
+      renderAll();
+    } else {
+      // First time — save initial empty DB
+      setDoc(DATA_REF, DB);
+    }
+  }, (err)=>{
+    isOnline = false;
+    updateSyncStatus(false);
+  });
+}
+
+function updateSyncStatus(online){
+  const el = document.getElementById("sync-status");
+  if(!el) return;
+  if(online){
+    el.className = "ib ib-g";
+    el.textContent = "✅ Terhubung — data sinkron otomatis ke semua HP";
+  } else {
+    el.className = "ib ib-r";
+    el.textContent = "❌ Tidak terhubung — cek koneksi internet";
+  }
+}
+
+// Load data then start app
+async function loadAndStart(){
+  try{
+    showSync("⏳ Memuat data...");
+    const snap = await getDoc(DATA_REF);
+    if(snap.exists()){
+      const data = snap.data();
+      if(!data.settings) data.settings = {password:"admin1234"};
+      data.drivers?.forEach(d=>{if(!d.loans)d.loans=[];});
+      data.vehicles?.forEach(v=>{if(v.bbm_saldo===undefined)v.bbm_saldo=0;});
+      DB = data;
+    }
+    isOnline = true;
+    hideSync();
+    startListening();
+  }catch(e){
+    hideSync();
+    isOnline = false;
+    // Fallback to localStorage if offline
+    try{const r=localStorage.getItem("cvsr_v6");if(r)DB=JSON.parse(r);}catch{}
+  }
+  // Make DB globally accessible
+  window.DB = DB;
+}
+
+window.addEventListener('load', loadAndStart);
+
+// Override sDB to also save to localStorage as backup
+const _sDB = window.sDB;
+window.sDB = async function(){
+  window.DB = DB;
+  try{localStorage.setItem("cvsr_v6", JSON.stringify(DB));}catch{}
+  await _sDB();
+};
+
+// Export DB reference for use in non-module script
+window._getDB = ()=>DB;
+window._setDB = (d)=>{DB=d;window.DB=d;};
+</script>
+
+<script>
+const ge=id=>document.getElementById(id);
+const MO=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Ags","Sep","Okt","Nov","Des"];
+const fmt=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+const today=()=>new Date().toISOString().slice(0,10);
+function fD(d){if(!d)return"-";const x=new Date(d+"T12:00:00");return`${x.getDate()} ${MO[x.getMonth()]} ${x.getFullYear()}`;}
+function fDS(d){if(!d)return"-";const x=new Date(d+"T12:00:00");return`${x.getDate()} ${MO[x.getMonth()]}`;}
+function dN(a,b){return Math.max(1,Math.round((new Date(b)-new Date(a))/86400000)+1);}
+function aD(d,n){const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10);}
+function mR(d){const x=new Date(d);return{s:new Date(x.getFullYear(),x.getMonth(),1).toISOString().slice(0,10),e:new Date(x.getFullYear(),x.getMonth()+1,0).toISOString().slice(0,10)};}
+function wR(d){const x=new Date(d);const dw=x.getDay()||7;const m=new Date(x);m.setDate(x.getDate()-dw+1);const s2=new Date(m);s2.setDate(m.getDate()+6);return{s:m.toISOString().slice(0,10),e:s2.toISOString().slice(0,10)};}
+function inR(d,s,e){return d>=s&&d<=e;}
+function fi(el){const v=(el.value||"").replace(/[^0-9]/g,"");el.dataset.v=v;el.value=v?Number(v).toLocaleString("id-ID"):"";}
+function gi(id){const el=ge(id);if(!el)return 0;const v=el.dataset.v!=null?el.dataset.v:(el.value||"").replace(/\./g,"").replace(/[^0-9]/g,"");return parseInt(v||"0")||0;}
+function sIdr(id,n){const el=ge(id);if(!el)return;el.dataset.v=String(n||0);el.value=n>0?Number(n).toLocaleString("id-ID"):"";}
+function sErr(id,msg,show=true){const el=ge(id);if(!el)return;el.textContent=msg;el.className=show?"err on":"err";}
+function getDB(){return window._getDB?window._getDB():window.DB||{drivers:[],vehicles:[],trips:[],rentals:[],expenses:[],salaries:[],settings:{password:"admin1234"}};}
+function setDB(d){if(window._setDB)window._setDB(d);}
+
+function doLogin(){
+  const DB=getDB();
+  if(ge("lpw").value===DB.settings.password){ge("ls").style.display="none";ge("app").style.display="flex";init();}
+  else{ge("lerr").style.display="block";ge("lpw").value="";}
+}
+function doLogout(){ge("app").style.display="none";ge("ls").style.display="flex";ge("lpw").value="";}
+function changePw(){
+  const DB=getDB();
+  const o=ge("pw-o").value,n=ge("pw-n").value,n2=ge("pw-n2").value,m=ge("pw-msg");
+  if(o!==DB.settings.password){m.style.color="var(--r)";m.textContent="Password lama salah.";return;}
+  if(n.length<6){m.style.color="var(--r)";m.textContent="Min 6 karakter.";return;}
+  if(n!==n2){m.style.color="var(--r)";m.textContent="Tidak cocok.";return;}
+  DB.settings.password=n;setDB(DB);window.sDB();m.style.color="var(--g)";m.textContent="✓ Password berhasil diubah!";
+}
+
+function init(){
+  ge("navd").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
+  ge("hdate").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const t=today();ge("kcs").value=mR(t).s;ge("kce").value=t;
+  renderAll();
+}
+
+function goS(s){
+  document.querySelectorAll(".scr").forEach(el=>el.classList.remove("active"));
+  ge("s-"+s).classList.add("active");
+  document.querySelectorAll(".ni").forEach(b=>b.classList.remove("active"));
+  const idx={beranda:0,operasi:1,keuangan:2,gaji:3,pengaturan:4}[s];
+  document.querySelectorAll(".ni")[idx]?.classList.add("active");
+  document.querySelectorAll(".bnav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".bnav button")[idx]?.classList.add("active");
+  renderAll();
+}
+
+function openM(id){
+  const DB=getDB();const t=today();
+  if(id==="m-trip"){ge("t-eid").value="";ge("trip-mt").textContent="Catat Perjalanan 🚗";fSel("t-drv","t-vhc");ge("t-dt").value=t;ge("t-rs").value="Belinyu - Pangkalpinang";ge("t-rc").style.display="none";ge("t-ntk").value="";["t-rev","t-exp","t-sv","t-ptk"].forEach(x=>{const el=ge(x);if(el){el.value="";el.dataset.v="0";}});ge("t-note").value="";tSM="p";ge("ts-p").className="tg2b on";ge("ts-f").className="tg2b";ge("ts-lbl").textContent="Persentase (%)";ge("ts-pv").textContent="Rp 0";sErr("trip-err","",false);}
+  if(id==="m-rental"){ge("r-eid").value="";ge("rental-mt").textContent="Catat Sewa 🔑";fSel("r-drv","r-vhc");ge("r-s").value=t;ge("r-e").value=t;["r-nm","r-nt","r-tpn"].forEach(x=>ge(x).value="");["r-pr","r-ex","r-tpr"].forEach(x=>{const el=ge(x);if(el){el.value="";el.dataset.v="0";}});ge("r-tp").checked=false;ge("r-tpp").style.display="none";ge("r-vw").style.display="block";updD();sErr("rental-err","",false);}
+  if(id==="m-expense"){ge("e-dt").value=t;ge("e-amt").value="";ge("e-amt").dataset.v="0";ge("e-lit").value="";ge("e-nt").value="";fExpSels();togBBM();sErr("exp-err","",false);}
+  if(id==="m-driver"&&!ge("d-eid").value){ge("d-mt").textContent="Tambah Pengemudi";ge("d-eid").value="";["d-nm","d-ph"].forEach(x=>ge(x).value="");ge("d-sb").textContent="Tambah Pengemudi";ge("d-db").style.display="none";sErr("d-err","",false);}
+  if(id==="m-vehicle"&&!ge("v-eid").value){ge("v-mt").textContent="Tambah Kendaraan";ge("v-eid").value="";["v-nm","v-pl"].forEach(x=>ge(x).value="");ge("v-bbm").value="0";ge("v-sb").textContent="Tambah Kendaraan";ge("v-db").style.display="none";sErr("v-err","",false);}
+  ge(id).classList.add("open");
+}
+function closeM(id){ge(id).classList.remove("open");}
+function fSel(did,vid){const DB=getDB();ge(did).innerHTML=DB.drivers.map(d=>`<option value="${d.id}">${d.nama}</option>`).join("")||"<option value=''>Belum ada pengemudi</option>";ge(vid).innerHTML=DB.vehicles.map(v=>`<option value="${v.id}">${v.nama} · ${v.plat}</option>`).join("")||"<option value=''>Belum ada kendaraan</option>";}
+function fExpSels(){const DB=getDB();ge("e-vhc").innerHTML=`<option value="">— Tidak terkait —</option>`+DB.vehicles.map(v=>`<option value="${v.id}">${v.nama}</option>`).join("");ge("e-drv").innerHTML=`<option value="">— Tidak terkait —</option>`+DB.drivers.map(d=>`<option value="${d.id}">${d.nama}</option>`).join("");}
+
+let tSM="p";
+function swTS(m){tSM=m;ge("ts-p").className="tg2b"+(m==="p"?" on":"");ge("ts-f").className="tg2b"+(m==="f"?" on":"");ge("ts-lbl").textContent=m==="p"?"Persentase (%)":"Nominal Tetap (Rp)";calcTS();}
+function calcTkt(){const n=+(ge("t-ntk").value)||0,p=gi("t-ptk"),tot=n*p;if(tot>0)sIdr("t-rev",tot);calcTS();}
+function calcTS(){const rev=gi("t-rev"),v=gi("t-sv");ge("ts-pv").textContent=fmt(tSM==="p"?Math.round(rev*v/100):v);}
+function hRt(){ge("t-rc").style.display=ge("t-rs").value==="__c"?"block":"none";}
+function gRt(){const v=ge("t-rs").value;return v==="__c"?(ge("t-rc").value||"").trim():v;}
+
+function saveTrip(){
+  try{
+    const DB=getDB();const eid=ge("t-eid").value;
+    if(!DB.drivers.length){sErr("trip-err","Tambah pengemudi dulu di Pengaturan.");return;}
+    if(!DB.vehicles.length){sErr("trip-err","Tambah kendaraan dulu di Pengaturan.");return;}
+    const rute=gRt();if(!rute){sErr("trip-err","Pilih atau isi rute perjalanan.");return;}
+    const rev=gi("t-rev");if(!rev){sErr("trip-err","Isi pendapatan.");return;}
+    const sv=gi("t-sv"),gaji=tSM==="p"?Math.round(rev*sv/100):sv;
+    const obj={id:eid||uid(),pengemudi_id:ge("t-drv").value,kendaraan_id:ge("t-vhc").value,rute,tanggal:ge("t-dt").value,pendapatan:rev,pengeluaran:gi("t-exp"),gaji_supir_type:tSM,gaji_supir_nilai:sv,gaji_supir:gaji,catatan:ge("t-note").value,n_tiket:+(ge("t-ntk").value)||0,p_tiket:gi("t-ptk")};
+    if(eid){const i=DB.trips.findIndex(x=>x.id===eid);if(i>=0)DB.trips[i]=obj;}else DB.trips.push(obj);
+    setDB(DB);window.sDB();closeM("m-trip");renderAll();
+  }catch(e){sErr("trip-err","Error: "+e.message);}
+}
+function editTrip(id){
+  const DB=getDB();const t=DB.trips.find(x=>x.id===id);if(!t)return;
+  fSel("t-drv","t-vhc");ge("t-eid").value=id;ge("trip-mt").textContent="Edit Perjalanan ✏️";
+  ge("t-drv").value=t.pengemudi_id;ge("t-vhc").value=t.kendaraan_id;ge("t-dt").value=t.tanggal;
+  sIdr("t-rev",t.pendapatan||0);sIdr("t-exp",t.pengeluaran||0);sIdr("t-sv",t.gaji_supir_nilai||0);
+  ge("t-ntk").value=t.n_tiket||"";sIdr("t-ptk",t.p_tiket||0);ge("t-note").value=t.catatan||"";
+  tSM=t.gaji_supir_type||"p";swTS(tSM);
+  if(["Belinyu - Pangkalpinang","Belinyu - Mentok"].includes(t.rute)){ge("t-rs").value=t.rute;ge("t-rc").style.display="none";}
+  else{ge("t-rs").value="__c";ge("t-rc").value=t.rute;ge("t-rc").style.display="block";}
+  calcTS();sErr("trip-err","",false);ge("m-trip").classList.add("open");
+}
+function togTP(){const c=ge("r-tp").checked;ge("r-tpp").style.display=c?"block":"none";ge("r-vw").style.display=c?"none":"block";}
+function updD(){const s=ge("r-s").value,e=ge("r-e").value;if(s&&e)ge("r-dur").textContent="Durasi sewa: "+dN(s,e)+" hari";}
+function saveRental(){
+  try{
+    const DB=getDB();const eid=ge("r-eid").value;
+    if(!DB.drivers.length){sErr("rental-err","Tambah pengemudi dulu.");return;}
+    const tp=ge("r-tp").checked;
+    if(!tp&&!DB.vehicles.length){sErr("rental-err","Tambah kendaraan dulu.");return;}
+    const pr=gi("r-pr");if(!pr){sErr("rental-err","Isi harga sewa.");return;}
+    const obj={id:eid||uid(),pengemudi_id:ge("r-drv").value,kendaraan_id:tp?"__tp":ge("r-vhc").value,pihak_ketiga:tp,nama_pt:tp?ge("r-tpn").value:"",pendapatan_kita:tp?gi("r-tpr"):0,penyewa:ge("r-nm").value,tgl_mulai:ge("r-s").value,tgl_selesai:ge("r-e").value,harga:pr,pengeluaran:gi("r-ex"),catatan:ge("r-nt").value};
+    if(eid){const i=DB.rentals.findIndex(x=>x.id===eid);if(i>=0)DB.rentals[i]=obj;}else DB.rentals.push(obj);
+    setDB(DB);window.sDB();closeM("m-rental");renderAll();
+  }catch(e){sErr("rental-err","Error: "+e.message);}
+}
+function editRental(id){
+  const DB=getDB();const r=DB.rentals.find(x=>x.id===id);if(!r)return;
+  fSel("r-drv","r-vhc");ge("r-eid").value=id;ge("rental-mt").textContent="Edit Sewa ✏️";
+  ge("r-drv").value=r.pengemudi_id;ge("r-tp").checked=!!r.pihak_ketiga;togTP();
+  if(!r.pihak_ketiga)ge("r-vhc").value=r.kendaraan_id;
+  ge("r-tpn").value=r.nama_pt||"";sIdr("r-tpr",r.pendapatan_kita||0);
+  ge("r-s").value=r.tgl_mulai;ge("r-e").value=r.tgl_selesai;ge("r-nm").value=r.penyewa||"";
+  sIdr("r-pr",r.harga||0);sIdr("r-ex",r.pengeluaran||0);ge("r-nt").value=r.catatan||"";
+  updD();sErr("rental-err","",false);ge("m-rental").classList.add("open");
+}
+function togBBM(){const c=ge("e-cat").value==="Bahan Bakar";ge("e-litw").style.display=c?"block":"none";if(!c)ge("e-lit").value="";}
+function saveExp(){
+  try{
+    const DB=getDB();const amt=gi("e-amt");if(!amt){sErr("exp-err","Isi jumlah pengeluaran.");return;}
+    const vid=ge("e-vhc").value,lit=+(ge("e-lit").value)||0;
+    const exp={id:uid(),kategori:ge("e-cat").value,jumlah:amt,tanggal:ge("e-dt").value,catatan:ge("e-nt").value,kendaraan_id:vid,pengemudi_id:ge("e-drv").value,liter:lit};
+    DB.expenses.push(exp);
+    if(exp.kategori==="Bahan Bakar"&&vid&&lit>0){const v=DB.vehicles.find(x=>x.id===vid);if(v){if(v.bbm_saldo===undefined)v.bbm_saldo=0;v.bbm_saldo+=lit;}}
+    setDB(DB);window.sDB();closeM("m-expense");renderAll();
+  }catch(e){sErr("exp-err","Error: "+e.message);}
+}
+function saveDrv(){
+  try{
+    const DB=getDB();const nm=(ge("d-nm").value||"").trim();if(!nm){sErr("d-err","Isi nama pengemudi.");return;}
+    const eid=ge("d-eid").value,ex=eid?DB.drivers.find(d=>d.id===eid):null;
+    const obj={id:eid||uid(),nama:nm,telepon:ge("d-ph").value,loans:ex?.loans||[]};
+    if(eid){const i=DB.drivers.findIndex(d=>d.id===eid);if(i>=0)DB.drivers[i]=obj;}else DB.drivers.push(obj);
+    setDB(DB);window.sDB();closeM("m-driver");renderAll();
+  }catch(e){sErr("d-err","Error: "+e.message);}
+}
+function editDrv(id){
+  const DB=getDB();const d=DB.drivers.find(x=>x.id===id);if(!d)return;
+  ge("d-eid").value=d.id;ge("d-nm").value=d.nama;ge("d-ph").value=d.telepon||"";
+  ge("d-mt").textContent="Edit Pengemudi ✏️";ge("d-sb").textContent="Simpan";ge("d-db").style.display="inline-flex";
+  sErr("d-err","",false);ge("m-driver").classList.add("open");
+}
+function openLoan(did){
+  const DB=getDB();const d=DB.drivers.find(x=>x.id===did);if(!d)return;
+  ge("loan-did").value=did;ge("loan-mt").textContent="Pinjaman — "+d.nama;
+  ge("loan-dt").value=today();ge("loan-amt").value="";ge("loan-amt").dataset.v="0";ge("loan-nt").value="";
+  rLoanList(did);ge("m-loan").classList.add("open");
+}
+function rLoanList(did){
+  const DB=getDB();const d=DB.drivers.find(x=>x.id===did),loans=d?.loans||[];
+  const tot=loans.filter(l=>l.sisa>0).reduce((a,l)=>a+l.sisa,0);
+  ge("loan-list").innerHTML=!loans.length?`<div class="em2" style="padding:10px">Belum ada pinjaman.</div>`:
+  `<div style="font-size:11px;font-weight:700;color:var(--m);margin-bottom:10px">SISA TOTAL: <span style="color:var(--r)">${fmt(tot)}</span></div>`+
+  loans.map(l=>`<div style="background:var(--bL);border-radius:10px;padding:12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><div><div style="font-size:13px;font-weight:700">${l.keterangan||"Pinjaman"}</div><div style="font-size:11px;color:var(--m)">${fD(l.tanggal)} · Awal: ${fmt(l.jumlah)}</div></div><span class="badge bd-r">${fmt(l.sisa)}</span></div><div style="display:flex;gap:8px;align-items:center"><input type="text" id="lr-${l.id}" inputmode="numeric" placeholder="Kurangi Rp..." style="margin-bottom:0;flex:1;padding:10px 12px;font-size:13px" oninput="fi(this)"><button class="btn bo bsm" onclick="redLoan('${did}','${l.id}')">Kurangi</button><button class="bdel" onclick="delLoan('${did}','${l.id}')">Hapus</button></div></div>`).join("");
+}
+function addLoan(){
+  const DB=getDB();const did=ge("loan-did").value,amt=gi("loan-amt");if(!amt){alert("Isi jumlah pinjaman");return;}
+  const d=DB.drivers.find(x=>x.id===did);if(!d||!d.loans)return;
+  d.loans.push({id:uid(),jumlah:amt,sisa:amt,tanggal:ge("loan-dt").value,keterangan:ge("loan-nt").value});
+  setDB(DB);window.sDB();rLoanList(did);renderAll();ge("loan-amt").value="";ge("loan-amt").dataset.v="0";ge("loan-nt").value="";
+}
+function redLoan(did,lid){
+  const DB=getDB();const el=ge("lr-"+lid);const amt=parseInt((el?.dataset?.v||"0"))||parseInt((el?.value||"0").replace(/\./g,"").replace(/[^0-9]/g,""))||0;
+  if(!amt){alert("Isi jumlah yang ingin dikurangi");return;}
+  const d=DB.drivers.find(x=>x.id===did),l=d?.loans?.find(x=>x.id===lid);if(!l)return;
+  if(amt>l.sisa){alert("Melebihi sisa: "+fmt(l.sisa));return;}
+  l.sisa-=amt;setDB(DB);window.sDB();rLoanList(did);renderAll();
+}
+function delLoan(did,lid){const DB=getDB();const d=DB.drivers.find(x=>x.id===did);if(!d)return;d.loans=d.loans.filter(l=>l.id!==lid);setDB(DB);window.sDB();rLoanList(did);renderAll();}
+function saveVhc(){
+  try{
+    const DB=getDB();const nm=(ge("v-nm").value||"").trim(),pl=(ge("v-pl").value||"").trim();
+    if(!nm){sErr("v-err","Isi nama kendaraan.");return;}if(!pl){sErr("v-err","Isi nomor plat.");return;}
+    const eid=ge("v-eid").value;
+    const obj={id:eid||uid(),nama:nm,tipe:ge("v-tp").value,plat:pl,bbm_saldo:+(ge("v-bbm").value)||0};
+    if(eid){const i=DB.vehicles.findIndex(v=>v.id===eid);if(i>=0)DB.vehicles[i]=obj;}else DB.vehicles.push(obj);
+    setDB(DB);window.sDB();closeM("m-vehicle");renderAll();
+  }catch(e){sErr("v-err","Error: "+e.message);}
+}
+function editVhc(id){
+  const DB=getDB();const v=DB.vehicles.find(x=>x.id===id);if(!v)return;
+  ge("v-eid").value=v.id;ge("v-nm").value=v.nama;ge("v-tp").value=v.tipe;ge("v-pl").value=v.plat;ge("v-bbm").value=v.bbm_saldo||0;
+  ge("v-mt").textContent="Edit Kendaraan ✏️";ge("v-sb").textContent="Simpan";ge("v-db").style.display="inline-flex";
+  sErr("v-err","",false);ge("m-vehicle").classList.add("open");
+}
+function openBBM(vid){
+  const DB=getDB();const v=DB.vehicles.find(x=>x.id===vid);if(!v)return;
+  ge("bbm-mt").textContent="Riwayat BBM — "+v.nama;
+  ge("bbm-saldo").innerHTML=`<div class="ib ib-b">Saldo BBM Saat Ini: <b>${(v.bbm_saldo||0).toFixed(1)} Liter</b></div>`;
+  const h=DB.expenses.filter(e=>e.kategori==="Bahan Bakar"&&e.kendaraan_id===vid).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  ge("bbm-hist").innerHTML=h.length?`<table style="min-width:unset"><thead><tr><th>Tanggal</th><th>Liter</th><th>Biaya</th><th>Catatan</th></tr></thead><tbody>${h.map(e=>`<tr><td>${fD(e.tanggal)}</td><td style="font-weight:700;color:var(--b)">${e.liter>0?e.liter.toFixed(1)+" L":"—"}</td><td style="color:var(--r)">${fmt(e.jumlah)}</td><td style="color:var(--m)">${e.catatan||"—"}</td></tr>`).join("")}</tbody></table>`:`<div class="em2">Belum ada riwayat BBM.</div>`;
+  ge("m-bbm").classList.add("open");
+}
+function delFromEdit(key,id,mid){if(!id)return;showC("Yakin hapus?",()=>{const DB=getDB();DB[key]=DB[key].filter(x=>x.id!==id);setDB(DB);window.sDB();closeM(mid);renderAll();});}
+let ccb=null;
+function showC(msg,cb){ge("cmsg").textContent=msg;ccb=cb;ge("cov").classList.add("open");}
+function cClose(){ge("cov").classList.remove("open");ccb=null;}
+ge("cok").onclick=()=>{if(ccb)ccb();cClose();};
+function delItem(key,id){showC("Yakin hapus?",()=>{const DB=getDB();DB[key]=DB[key].filter(x=>x.id!==id);setDB(DB);window.sDB();renderAll();});}
+function drvN(id){return getDB().drivers.find(d=>d.id===id)?.nama||"?";}
+function vhcN(id){if(!id||id==="__tp")return"Pihak Ketiga";return getDB().vehicles.find(v=>v.id===id)?.nama||"?";}
+
+let opTab="trip",keuMode="bulan",keuDtl=null,salPer="b";
+function swOp(t){opTab=t;ge("op-trip").style.display=t==="trip"?"block":"none";ge("op-rental").style.display=t==="rental"?"block":"none";["trip","rental"].forEach(x=>ge("ot-"+x).className="tab"+(x===t?" active":""));}
+function swKeu(m){keuMode=m;keuDtl=null;ge("keu-list").style.display="block";ge("keu-dtl").style.display="none";["hari","minggu","bulan","custom"].forEach(x=>ge("kf-"+x).className="tab"+(x===m?" active":""));ge("kf-cp").style.display=m==="custom"?"block":"none";rKeuangan();}
+function swPeng(t){["d","v","s"].forEach(x=>{ge("pt-"+x).className="tab"+(x===t?" active":"");ge("p-"+x).style.display=x===t?"block":"none";});}
+function setSP(p){salPer=p;["m","b","c"].forEach(x=>ge("sp-"+x).className="tg2b"+(x===p?" on":""));ge("sal-cr").style.display=p==="c"?"block":"none";calcSal();}
+
+let _KR=[];
+function showKD(s,e,label){if(!s||!e){alert("Pilih tanggal terlebih dahulu");return;}keuDtl={s,e,label};ge("keu-list").style.display="none";ge("keu-dtl").style.display="block";ge("kd-lbl").textContent=label;rKeuDtl(s,e);}
+function backKeu(){keuDtl=null;ge("keu-list").style.display="block";ge("keu-dtl").style.display="none";}
+function rKeuDtl(s,e){
+  const DB=getDB();
+  const fT=DB.trips.filter(x=>inR(x.tanggal,s,e)),fR=DB.rentals.filter(x=>inR(x.tgl_mulai,s,e)),fE=DB.expenses.filter(x=>inR(x.tanggal,s,e));
+  const tR=fT.reduce((a,x)=>a+(x.pendapatan||0),0),rR=fR.reduce((a,x)=>a+(x.harga||0),0),rev=tR+rR;
+  const sal=fT.reduce((a,x)=>a+(x.gaji_supir||0),0),tE=fT.reduce((a,x)=>a+(x.pengeluaran||0),0),uE=fE.reduce((a,x)=>a+(x.jumlah||0),0),exp=sal+tE+uE;
+  ge("kd-rev").textContent=fmt(rev);ge("kd-exp").textContent=fmt(exp);ge("kd-pft").textContent=fmt(rev-exp);
+  ge("kd-tr").textContent=fmt(tR);ge("kd-rr").textContent=fmt(rR);ge("kd-sal").textContent=fmt(sal);ge("kd-te").textContent=fmt(tE);ge("kd-ue").textContent=fmt(uE);
+  ge("kd-el").innerHTML=fE.length?fE.sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(ex=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--br);font-size:13px"><div><b>${ex.kategori}</b>${ex.liter>0?` · ${ex.liter.toFixed(1)}L`:""}<br><span style="color:var(--m);font-size:11px">${fD(ex.tanggal)}${ex.kendaraan_id?" · "+vhcN(ex.kendaraan_id):""}${ex.catatan?" · "+ex.catatan:""}</span></div><span style="color:var(--r);font-weight:700">${fmt(ex.jumlah)}</span></div>`).join(""):`<div class="em2">Tidak ada pengeluaran.</div>`;
+  const ops=[...fT.map(x=>({...x,_t:"t",_d:x.tanggal})),...fR.map(x=>({...x,_t:"r",_d:x.tgl_mulai}))].sort((a,b)=>b._d.localeCompare(a._d));
+  ge("kd-ol").innerHTML=ops.length?ops.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--br)"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="tag ${x._t==="t"?"tb":"to"}">${x._t==="t"?"TRIP":"SEWA"}</span><span style="font-size:11px;color:var(--m)">${fDS(x._d)}</span></div><div style="font-size:13px;font-weight:600">${x.rute||x.penyewa||"Sewa"}</div><div style="font-size:11px;color:var(--m)">${drvN(x.pengemudi_id)}</div></div><div style="font-weight:700;color:var(--g)">${fmt(x.pendapatan||x.harga)}</div></div>`).join(""):`<div class="em2">Tidak ada data.</div>`;
+}
+function getKRanges(){
+  const t=today();
+  if(keuMode==="bulan"){const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const r=mR(d.toISOString().slice(0,10));months.push({s:r.s,e:r.e,label:MO[d.getMonth()]+" "+d.getFullYear()});}return months;}
+  if(keuMode==="minggu"){const dt=new Date(t),y=dt.getFullYear(),mo=dt.getMonth(),dim=new Date(y,mo+1,0).getDate();const weeks=[];let d=1,wi=1;while(d<=dim){const sd=new Date(y,mo,d).toISOString().slice(0,10);const en=Math.min(d+6,dim);const ed=new Date(y,mo,en).toISOString().slice(0,10);weeks.push({s:sd,e:ed,label:`W${wi} ${MO[mo]} (${d}–${en})`});d+=7;wi++;}return weeks;}
+  return[];
+}
+function openSal(did){
+  const DB=getDB();const d=DB.drivers.find(x=>x.id===did);
+  ge("sal-did").value=did;ge("sal-mt").textContent="Hitung Gaji — "+(d?.nama||"");
+  salPer="b";setSP("b");["sal-bon","sal-pot","sal-nt"].forEach(x=>ge(x).value="");ge("sal-lc").value="";ge("sal-lc").dataset.v="0";
+  ge("sal-s").value=mR(today()).s;ge("sal-e").value=today();
+  const loans=d?.loans?.filter(l=>l.sisa>0)||[];
+  if(loans.length){ge("sal-lb").style.display="block";ge("sal-ll").innerHTML=loans.map(l=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>${l.keterangan||"Pinjaman"}</span><span style="color:var(--r);font-weight:700">${fmt(l.sisa)}</span></div>`).join("");}else ge("sal-lb").style.display="none";
+  calcSal();ge("m-salary").classList.add("open");
+}
+function calcSal(){
+  const DB=getDB();const did=ge("sal-did").value,t=today();let s,e;
+  if(salPer==="m"){const r=wR(t);s=r.s;e=r.e;}else if(salPer==="b"){const r=mR(t);s=r.s;e=r.e;}else{s=ge("sal-s").value||mR(t).s;e=ge("sal-e").value||t;}
+  const trips=DB.trips.filter(x=>x.pengemudi_id===did&&inR(x.tanggal,s,e));
+  const rents=DB.rentals.filter(x=>x.pengemudi_id===did&&inR(x.tgl_mulai,s,e));
+  const pT=trips.reduce((a,x)=>a+(x.pendapatan||0),0),pR=rents.reduce((a,x)=>a+(x.harga||0),0);
+  const base=trips.reduce((a,x)=>a+(x.gaji_supir||0),0);
+  const bon=gi("sal-bon"),pot=gi("sal-pot"),lc=gi("sal-lc");
+  ge("sal-pl").textContent=`PERIODE: ${fDS(s)} – ${fDS(e)}`;
+  ge("sal-tl").textContent=`Trip (${trips.length}x)`;ge("sal-tv").textContent=fmt(pT);
+  ge("sal-rl").textContent=`Sewa (${rents.length}x)`;ge("sal-rv").textContent=fmt(pR);
+  ge("sal-tot").textContent=fmt(pT+pR);ge("sal-base").textContent=fmt(base);ge("sal-fin").textContent=fmt(base+bon-pot-lc);
+  window._sc={did,s,e,pT,pR,base,bon,pot,lc,fin:base+bon-pot-lc};
+}
+function finSal(){
+  calcSal();const DB=getDB();const c=window._sc;
+  if(c.lc>0){const d=DB.drivers.find(x=>x.id===c.did);if(d?.loans){let rem=c.lc;d.loans.forEach(l=>{if(rem>0&&l.sisa>0){const dc=Math.min(l.sisa,rem);l.sisa-=dc;rem-=dc;}});}}
+  DB.salaries.push({id:uid(),pengemudi_id:c.did,periode_s:c.s,periode_e:c.e,pend_trip:c.pT,pend_sewa:c.pR,gaji_base:c.base,bonus:c.bon,pot:c.pot,loan_cut:c.lc,gaji_f:c.fin,catatan:ge("sal-nt").value,tgl:today()});
+  setDB(DB);window.sDB();closeM("m-salary");renderAll();
+}
+function openSD(id){
+  const DB=getDB();const sal=DB.salaries.find(s=>s.id===id);if(!sal)return;
+  const drv=DB.drivers.find(d=>d.id===sal.pengemudi_id);
+  let h=`<div style="font-size:15px;font-weight:800;margin-bottom:2px">${drv?.nama||"?"}</div><div style="font-size:12px;color:var(--m);margin-bottom:16px">${fD(sal.periode_s)} – ${fD(sal.periode_e)}</div>`;
+  [["Pendapatan Trip",sal.pend_trip,""],["Pendapatan Sewa",sal.pend_sewa,""],["Gaji dari Trip",sal.gaji_base,""]].forEach(([l,v])=>{h+=`<div class="sr"><span style="color:var(--m)">${l}</span><span>${fmt(v)}</span></div>`;});
+  if(sal.bonus>0)h+=`<div class="sr"><span style="color:var(--g)">+ Bonus</span><span style="color:var(--g)">${fmt(sal.bonus)}</span></div>`;
+  if(sal.pot>0)h+=`<div class="sr"><span style="color:var(--r)">− Potongan</span><span style="color:var(--r)">${fmt(sal.pot)}</span></div>`;
+  if(sal.loan_cut>0)h+=`<div class="sr"><span style="color:var(--r)">− Cicilan Pinjaman</span><span style="color:var(--r)">${fmt(sal.loan_cut)}</span></div>`;
+  h+=`<div style="display:flex;justify-content:space-between;padding:14px 0"><span style="font-weight:800;font-size:15px">Total Gaji Bersih</span><span style="font-weight:900;font-size:20px;color:var(--o)">${fmt(sal.gaji_f)}</span></div>`;
+  if(sal.catatan)h+=`<div class="ib ib-b" style="margin-bottom:14px">📝 ${sal.catatan}</div>`;
+  h+=`<button class="btn br2" style="width:100%" onclick="delItem('salaries','${id}');closeM('m-sd')">Hapus Riwayat</button>`;
+  ge("sd-c").innerHTML=h;ge("m-sd").classList.add("open");
+}
+function openHomeDtl(){
+  const DB=getDB();const t=today(),MR=mR(t),s=MR.s,e=MR.e;
+  const fT=DB.trips.filter(x=>inR(x.tanggal,s,e)),fR=DB.rentals.filter(x=>inR(x.tgl_mulai,s,e)),fE=DB.expenses.filter(x=>inR(x.tanggal,s,e));
+  const tR=fT.reduce((a,x)=>a+(x.pendapatan||0),0),rR=fR.reduce((a,x)=>a+(x.harga||0),0),rev=tR+rR;
+  const sal=fT.reduce((a,x)=>a+(x.gaji_supir||0),0),tE=fT.reduce((a,x)=>a+(x.pengeluaran||0),0),uE=fE.reduce((a,x)=>a+(x.jumlah||0),0),exp=sal+tE+uE;
+  ge("hd-t").textContent="Detail "+MO[new Date().getMonth()]+" "+new Date().getFullYear();
+  ge("hd-sum").innerHTML=`<div class="t3"><div style="background:var(--gL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--g);font-weight:700;margin-bottom:2px">PENDAPATAN</div><div style="font-size:13px;font-weight:800;color:var(--g)">${fmt(rev)}</div></div><div style="background:var(--rL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--r);font-weight:700;margin-bottom:2px">PENGELUARAN</div><div style="font-size:13px;font-weight:800;color:var(--r)">${fmt(exp)}</div></div><div style="background:var(--oL);border-radius:9px;padding:10px;text-align:center"><div style="font-size:9px;color:var(--o);font-weight:700;margin-bottom:2px">LABA</div><div style="font-size:13px;font-weight:800;color:var(--o)">${fmt(rev-exp)}</div></div></div><div style="font-size:11px;color:var(--m);margin-top:8px;background:var(--bL);border-radius:8px;padding:8px 12px;line-height:1.8">Trip <b style="color:var(--g)">${fmt(tR)}</b> + Sewa <b style="color:var(--g)">${fmt(rR)}</b> − Gaji <b style="color:var(--r)">${fmt(sal)}</b> − Keluar Trip <b style="color:var(--r)">${fmt(tE)}</b> − Pengeluaran <b style="color:var(--r)">${fmt(uE)}</b> = Laba <b style="color:var(--o)">${fmt(rev-exp)}</b></div>`;
+  const all=[...fT.map(x=>({...x,_t:"trip",_d:x.tanggal})),...fR.map(x=>({...x,_t:"sewa",_d:x.tgl_mulai})),...fE.map(x=>({...x,_t:"exp",_d:x.tanggal}))].sort((a,b)=>b._d.localeCompare(a._d));
+  ge("hd-con").innerHTML=all.length?`<div class="ct" style="margin-top:14px">Semua Transaksi (${all.length})</div>${all.map(x=>{
+    if(x._t==="trip")return`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--br)"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="tag tb">TRIP</span><span style="font-size:11px;color:var(--m)">${fDS(x.tanggal)}</span></div><div style="font-size:13px;font-weight:600">${x.rute}</div><div style="font-size:11px;color:var(--m)">${drvN(x.pengemudi_id)}${x.gaji_supir>0?" · Gaji: "+fmt(x.gaji_supir):""}</div></div><div style="font-weight:700;color:var(--g)">${fmt(x.pendapatan)}</div></div>`;
+    if(x._t==="sewa")return`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--br)"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="tag to">SEWA</span><span style="font-size:11px;color:var(--m)">${fDS(x.tgl_mulai)}</span></div><div style="font-size:13px;font-weight:600">${x.penyewa||"Sewa"}${x.pihak_ketiga?' <span class="badge bd-o">PT</span>':""}</div><div style="font-size:11px;color:var(--m)">${drvN(x.pengemudi_id)}</div></div><div style="font-weight:700;color:var(--g)">${fmt(x.harga)}</div></div>`;
+    return`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--br)"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="tag tr3">KELUAR</span><span style="font-size:11px;color:var(--m)">${fDS(x.tanggal)}</span></div><div style="font-size:13px;font-weight:600">${x.kategori}${x.liter>0?` · ${x.liter.toFixed(1)}L`:""}</div></div><div style="font-weight:700;color:var(--r)">${fmt(x.jumlah)}</div></div>`;
+  }).join("")}`:`<div class="em2">Belum ada transaksi bulan ini.</div>`;
+  ge("m-hd").classList.add("open");
+}
+
+function renderAll(){rBeranda();rOperasi();rKeuangan();rGaji();rPengaturan();}
+function rBeranda(){
+  const DB=getDB();const t=today(),MR=mR(t);
+  const tRev=DB.trips.filter(x=>x.tanggal===t).reduce((a,x)=>a+(x.pendapatan||0),0);
+  const tExp=DB.trips.filter(x=>x.tanggal===t).reduce((a,x)=>a+(x.pengeluaran||0)+(x.gaji_supir||0),0)+DB.expenses.filter(e=>e.tanggal===t).reduce((a,e)=>a+(e.jumlah||0),0);
+  ge("b-tr").textContent=fmt(tRev);ge("b-te").textContent=fmt(tExp);
+  const mT=DB.trips.filter(x=>inR(x.tanggal,MR.s,MR.e)),mRn=DB.rentals.filter(x=>inR(x.tgl_mulai,MR.s,MR.e));
+  const mRev=mT.reduce((a,x)=>a+(x.pendapatan||0),0)+mRn.reduce((a,x)=>a+(x.harga||0),0);
+  const mSal=mT.reduce((a,x)=>a+(x.gaji_supir||0),0),mExp=mT.reduce((a,x)=>a+(x.pengeluaran||0),0)+DB.expenses.filter(e=>inR(e.tanggal,MR.s,MR.e)).reduce((a,e)=>a+(e.jumlah||0),0)+mSal;
+  ge("b-mr").textContent=fmt(mRev);ge("b-mp").textContent=fmt(mRev-mExp);ge("b-msr").textContent=fmt(mRev);ge("b-mse").textContent=fmt(mExp);ge("b-msp").textContent=fmt(mRev-mExp);
+  let maxV=0;const cd=[];
+  for(let i=6;i>=0;i--){const d=aD(t,-i);const r=DB.trips.filter(x=>x.tanggal===d).reduce((a,x)=>a+(x.pendapatan||0),0);const ex=DB.trips.filter(x=>x.tanggal===d).reduce((a,x)=>a+(x.pengeluaran||0)+(x.gaji_supir||0),0)+DB.expenses.filter(e=>e.tanggal===d).reduce((a,e)=>a+(e.jumlah||0),0);const p=Math.round(r-ex);const dt=new Date(d+"T12:00:00");cd.push({d,p,lbl:`${dt.getDate()}/${dt.getMonth()+1}`});if(Math.abs(p)>maxV)maxV=Math.abs(p);}
+  ge("b-chart").innerHTML=cd.map(c=>{const h=maxV>0?Math.max(3,Math.round(Math.abs(c.p)/maxV*52)):4;const col=c.p>=0?"var(--g)":"var(--r)";const isT=c.d===t;return`<div class="cbw"><div style="font-size:8px;color:${col};font-weight:700;min-height:11px;text-align:center">${c.p!==0?(c.p>0?"+":"-")+Math.round(Math.abs(c.p)/1000)+"k":""}</div><div class="cbr" style="height:${h}px;background:${isT?col:(c.p>=0?"#9DDFB8":"#F4A0A0")}"></div><div style="font-size:8px;color:${isT?"var(--b)":col};font-weight:${isT?700:400};margin-top:2px;text-align:center">${c.lbl}</div></div>`;}).join("");
+  const recent=[...DB.trips.map(x=>({...x,_t:"trip"})),...DB.rentals.map(x=>({...x,_t:"sewa"}))].sort((a,b)=>(b.tanggal||b.tgl_mulai||"").localeCompare(a.tanggal||a.tgl_mulai||"")).slice(0,5);
+  ge("b-recent").innerHTML=recent.length?recent.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--br)"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="tag ${x._t==="trip"?"tb":"to"}">${x._t==="trip"?"TRIP":"SEWA"}</span><span style="font-size:11px;color:var(--m)">${fDS(x.tanggal||x.tgl_mulai)}</span></div><div style="font-size:13px;font-weight:600">${x.rute||x.penyewa||"Sewa"}</div><div style="font-size:11px;color:var(--m)">${drvN(x.pengemudi_id)}</div></div><div style="font-weight:700;color:var(--g);white-space:nowrap">${fmt(x.pendapatan||x.harga)}</div></div>`).join(""):`<div class="em2">Belum ada aktivitas.<br>Mulai dari ⚙️ Pengaturan!</div>`;
+}
+function rOperasi(){
+  const DB=getDB();
+  const trips=[...DB.trips].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  const rents=[...DB.rentals].sort((a,b)=>b.tgl_mulai.localeCompare(a.tgl_mulai));
+  ge("op-tb").innerHTML=trips.length?trips.map(t=>`<tr><td>${fD(t.tanggal)}</td><td>${t.rute}</td><td>${drvN(t.pengemudi_id)}</td><td style="color:var(--g);font-weight:700">${fmt(t.pendapatan)}</td><td style="color:var(--o)">${t.gaji_supir>0?fmt(t.gaji_supir):"—"}</td><td><button class="bdel" style="color:var(--b);margin-right:8px" onclick="editTrip('${t.id}')">Edit</button><button class="bdel" onclick="delItem('trips','${t.id}')">Hapus</button></td></tr>`).join(""):`<tr><td colspan="6" style="text-align:center;color:var(--m);padding:20px">Belum ada perjalanan.</td></tr>`;
+  ge("op-rb").innerHTML=rents.length?rents.map(r=>`<tr><td>${fD(r.tgl_mulai)}</td><td>${r.penyewa||"—"}</td><td>${drvN(r.pengemudi_id)}</td><td style="color:var(--g);font-weight:700">${fmt(r.harga)}</td><td style="color:var(--g)">${r.pendapatan_kita>0?fmt(r.pendapatan_kita):"—"}</td><td><button class="bdel" style="color:var(--b);margin-right:8px" onclick="editRental('${r.id}')">Edit</button><button class="bdel" onclick="delItem('rentals','${r.id}')">Hapus</button></td></tr>`).join(""):`<tr><td colspan="6" style="text-align:center;color:var(--m);padding:20px">Belum ada data sewa.</td></tr>`;
+}
+function rKeuangan(){
+  if(keuDtl)return;
+  if(keuMode==="hari"){showKD(today(),today(),"Hari Ini, "+fD(today()));return;}
+  if(keuMode==="custom"){ge("kf-content").innerHTML="";return;}
+  const DB=getDB();_KR=getKRanges();
+  ge("kf-content").innerHTML=_KR.map((r,i)=>{
+    const fT=DB.trips.filter(x=>inR(x.tanggal,r.s,r.e)),fR=DB.rentals.filter(x=>inR(x.tgl_mulai,r.s,r.e)),fE=DB.expenses.filter(x=>inR(x.tanggal,r.s,r.e));
+    const rev=fT.reduce((a,x)=>a+(x.pendapatan||0),0)+fR.reduce((a,x)=>a+(x.harga||0),0);
+    const sal=fT.reduce((a,x)=>a+(x.gaji_supir||0),0),exp=fT.reduce((a,x)=>a+(x.pengeluaran||0),0)+fE.reduce((a,x)=>a+(x.jumlah||0),0)+sal;
+    const pft=rev-exp;
+    return`<div class="card krow" onclick="showKD('${r.s}','${r.e}','${r.label}')" style="cursor:pointer;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:700;color:var(--t)">${r.label}</div><div style="font-size:12px;color:var(--m);margin-top:3px">Pendapatan: <span style="color:var(--g);font-weight:700">${fmt(rev)}</span></div></div><div style="text-align:right"><div style="font-size:17px;font-weight:800;color:${pft>=0?"var(--o)":"var(--r)"}">${fmt(pft)}</div><div style="font-size:11px;color:var(--b);font-weight:600;margin-top:3px">Tap untuk detail →</div></div></div></div>`;
+  }).join("")||`<div class="em2">Belum ada data.</div>`;
+}
+function rGaji(){
+  const DB=getDB();const t=today(),MR=mR(t);
+  ge("g-dl").innerHTML=DB.drivers.length?DB.drivers.map(d=>{
+    const myT=DB.trips.filter(x=>x.pengemudi_id===d.id&&inR(x.tanggal,MR.s,MR.e));
+    const gM=myT.reduce((a,x)=>a+(x.gaji_supir||0),0);
+    const lS=d.loans?.filter(l=>l.sisa>0).reduce((a,l)=>a+l.sisa,0)||0;
+    return`<div style="padding:12px 0;border-bottom:1px solid var(--br)"><div style="margin-bottom:10px"><div style="font-size:14px;font-weight:700">${d.nama}</div><div style="font-size:12px;color:var(--m);margin-top:2px">Gaji bulan ini: <b style="color:var(--g)">${fmt(gM)}</b>${lS>0?`<br>Pinjaman: <b style="color:var(--r)">${fmt(lS)}</b>`:""}</div></div><div style="display:flex;gap:8px"><button class="btn bo bsm" style="flex:1" onclick="openLoan('${d.id}')">Pinjaman</button><button class="btn bb bsm" style="flex:1" onclick="openSal('${d.id}')">Hitung Gaji</button></div></div>`;
+  }).join(""):`<div class="em2">Belum ada pengemudi.<br><button class="btn bb bsm" style="margin-top:8px" onclick="goS('pengaturan')">Ke Pengaturan</button></div>`;
+  ge("g-hl").innerHTML=[...DB.salaries].sort((a,b)=>(b.tgl||"").localeCompare(a.tgl||"")).map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--br)"><div><div style="font-size:13px;font-weight:700">${drvN(s.pengemudi_id)}</div><div style="font-size:11px;color:var(--m)">${fD(s.periode_s)} – ${fD(s.periode_e)}</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:800;color:var(--o)">${fmt(s.gaji_f)}</div><button onclick="openSD('${s.id}')" style="font-size:11px;color:var(--b);background:none;border:none;cursor:pointer;font-weight:600">Rincian →</button></div></div>`).join("")||`<div class="em2">Belum ada riwayat gaji.</div>`;
+}
+function rPengaturan(){
+  const DB=getDB();
+  ge("p-dl").innerHTML=DB.drivers.length?DB.drivers.map(d=>{const sisa=d.loans?.filter(l=>l.sisa>0).reduce((a,l)=>a+l.sisa,0)||0;return`<div style="padding:12px 0;border-bottom:1px solid var(--br)"><div style="margin-bottom:10px"><div style="font-size:14px;font-weight:700">${d.nama}</div><div style="font-size:12px;color:var(--m);margin-top:2px">${d.telepon||"—"}</div>${sisa>0?`<span class="badge bd-r" style="margin-top:4px;display:inline-block">Pinjaman: ${fmt(sisa)}</span>`:""}</div><div style="display:flex;gap:8px"><button class="btn bout bsm" style="flex:1" onclick="editDrv('${d.id}')">Edit</button><button class="btn bh bsm" style="flex:1" onclick="openLoan('${d.id}')">Pinjaman</button></div></div>`;}).join(""):`<div class="em2">Belum ada pengemudi.</div>`;
+  ge("p-vl").innerHTML=DB.vehicles.length?DB.vehicles.map(v=>{const bT=DB.expenses.filter(e=>e.kategori==="Bahan Bakar"&&e.kendaraan_id===v.id).reduce((a,e)=>a+(e.liter||0),0);return`<div style="padding:12px 0;border-bottom:1px solid var(--br)"><div style="margin-bottom:10px"><div style="font-size:14px;font-weight:700">${v.nama}</div><div style="font-size:12px;color:var(--m);margin-top:2px">${v.tipe} · ${v.plat}</div><div style="font-size:12px;margin-top:3px">BBM: <b style="color:var(--o)">${(v.bbm_saldo||0).toFixed(1)} L</b> <span style="color:var(--m)">(Total isi: ${bT.toFixed(1)} L)</span></div></div><div style="display:flex;gap:8px"><button class="btn bout bsm" style="flex:1" onclick="editVhc('${v.id}')">Edit</button><button class="btn bh bsm" style="flex:1" onclick="openBBM('${v.id}')">Riwayat BBM</button></div></div>`;}).join(""):`<div class="em2">Belum ada kendaraan.</div>`;
+}
+</script>
+</body>
+</html>
