@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourcy — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF3E9; --card:#FFFFFF; --line:#EADFCF;
+    --navy:#4E6FA3; --navy-deep:#3A5580; --ink:#3B372F;
+    --rust:#C15F3C; --rust-deep:#A94F30;
+    --confirmed-bg:#E3EEDF; --confirmed-fg:#4C7A4C;
+    --sample-bg:#F6E9CE; --sample-fg:#A67C2E;
+    --open-bg:#ECE7DD; --open-fg:#7A756A;
+    --risk-bg:#F3DEDC; --risk-fg:#A24A3E;
+    --muted:#8B8577;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);font-family:'Nunito',sans-serif;color:var(--ink);}
+  .stage{max-width:1040px;margin:0 auto;padding:30px 16px 60px;}
+  .switcher{display:flex;gap:8px;justify-content:center;margin-bottom:8px;}
+  .switcher button{font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:22px;border:2px solid var(--navy);background:var(--card);color:var(--navy);cursor:pointer;}
+  .switcher button.active{background:var(--navy);color:#fff;}
+  .demo-note{text-align:center;font-size:12px;color:var(--muted);margin:0 0 26px;}
+  .frame-row{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap;}
+  .phone{width:366px;background:var(--card);border:8px solid var(--navy-deep);border-radius:36px;overflow:hidden;box-shadow:0 10px 0 rgba(58,85,128,0.08);}
+  .notch{height:22px;background:var(--navy-deep);display:flex;align-items:center;justify-content:center;}
+  .notch::after{content:'';width:70px;height:6px;border-radius:6px;background:#7590b8;}
+  .screen{height:690px;overflow-y:auto;background:var(--cream);}
+  .screen::-webkit-scrollbar{width:0;}
+
+  .wa-head{background:#F3E7D9;padding:11px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;}
+  .wa-avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:13px;font-weight:700;}
+  .wa-name{font-family:'Baloo 2';font-size:14px;font-weight:600;color:var(--ink);}
+  .wa-sub{font-size:11px;color:var(--muted);}
+  .wa-body{padding:16px 12px;display:flex;flex-direction:column;gap:9px;}
+  .bubble{background:#fff;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;max-width:88%;border:1px solid var(--line);}
+  .bubble.self{align-self:flex-end;background:var(--confirmed-bg);border-color:var(--confirmed-bg);}
+  .bubble-link{display:inline-block;margin-top:8px;font-family:'Baloo 2';font-size:12.5px;font-weight:600;color:var(--rust);text-decoration:underline;cursor:pointer;}
+  .tap-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:8px;}
+
+  .app-head{padding:15px 16px 11px;border-bottom:2px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2;}
+  .app-eyebrow{font-family:'Baloo 2';font-size:10.5px;letter-spacing:.06em;color:var(--rust);text-transform:uppercase;font-weight:700;}
+  .app-title{font-family:'Baloo 2';font-size:18px;font-weight:700;margin-top:3px;color:var(--navy-deep);}
+  .app-body{padding:15px 16px 90px;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:'Nunito';font-size:10px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;padding:4px 10px;border-radius:20px;}
+  .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+  .badge.confirmed{background:var(--confirmed-bg);color:var(--confirmed-fg);}
+  .badge.sample{background:var(--sample-bg);color:var(--sample-fg);}
+  .badge.open{background:var(--open-bg);color:var(--open-fg);}
+  .badge.risk{background:var(--risk-bg);color:var(--risk-fg);}
+
+  .section-label{font-family:'Baloo 2';font-size:12px;font-weight:700;color:var(--navy-deep);text-transform:uppercase;letter-spacing:.03em;margin:18px 0 8px;display:flex;align-items:center;gap:7px;}
+  .section-label .num{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:4px;}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;gap:10px;}
+  .row:last-child{border-bottom:none;}
+  .row .k{color:var(--ink);}
+  .row .v{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);text-align:right;}
+
+  .banner{background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--rust);border-radius:4px 14px 14px 4px;padding:12px 14px;font-size:12.5px;line-height:1.55;}
+
+  .estimate{font-family:'Baloo 2';font-size:24px;font-weight:700;margin:2px 0;color:var(--navy-deep);}
+  .estimate-note{font-size:11px;color:var(--muted);}
+
+  .choice{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;}
+  .choice button{flex:1;min-width:90px;font-family:'Nunito';font-size:11.5px;font-weight:700;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+  .choice button.picked{background:var(--rust);color:#fff;border-color:var(--rust);}
+
+  .cta{width:100%;font-family:'Baloo 2';font-size:14px;font-weight:700;padding:14px;border-radius:12px;border:none;background:var(--rust);color:#fff;cursor:pointer;margin-top:4px;box-shadow:0 4px 0 var(--rust-deep);}
+  .cta:disabled{background:#D8CFC0;box-shadow:0 4px 0 #C4BAA8;cursor:not-allowed;}
+  .cta-note{text-align:center;font-size:11px;color:var(--muted);margin-top:9px;}
+
+  .route-grid{display:flex;gap:9px;margin:8px 0 4px;}
+  .route{flex:1 1 0;min-width:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;}
+  .route.recommended{border-color:var(--rust);}
+  .route.selected{border-color:var(--navy);background:#F6F2EA;}
+  .route-name{font-family:'Baloo 2';font-size:13px;font-weight:700;color:var(--navy-deep);}
+  .route-badge{display:inline-block;font-family:'Baloo 2';font-size:9.5px;font-weight:700;color:#fff;background:var(--rust);padding:2px 8px;border-radius:10px;margin-bottom:5px;letter-spacing:.02em;}
+  .route-price{font-family:'JetBrains Mono';font-weight:600;font-size:17px;margin:7px 0 5px;color:var(--ink);}
+  .route-meta{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:5px;}
+
+  .timeline{margin:14px 0 6px;}
+  .tl-title{font-family:'Baloo 2';font-size:11px;color:var(--navy-deep);text-transform:uppercase;margin-bottom:4px;font-weight:700;}
+  .tl-track{position:relative;height:9px;background:var(--open-bg);border-radius:5px;margin:8px 0 6px;}
+  .tl-fill{position:absolute;left:0;top:0;height:100%;background:var(--confirmed-fg);border-radius:5px;}
+  .tl-marker{position:absolute;top:-4px;width:2px;height:17px;background:var(--risk-fg);}
+  .tl-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-family:'JetBrains Mono';}
+
+  .reco{background:var(--confirmed-bg);border-radius:12px;padding:13px;font-size:12.5px;line-height:1.55;color:#2F4F30;margin:10px 0;}
+  .reco b{color:var(--confirmed-fg);}
+
+  .compare-toggle{display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Baloo 2';font-size:12px;font-weight:700;color:var(--rust);cursor:pointer;padding:9px 0 4px;user-select:none;}
+  .compare-toggle #compare-toggle-icon{transition:transform .2s ease;display:inline-block;}
+  .compare-toggle.open #compare-toggle-icon{transform:rotate(180deg);}
+  .compare-table-wrap{overflow-x:auto;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch;}
+  .compare-table{border-collapse:collapse;width:100%;min-width:460px;font-size:10.8px;}
+  .compare-table th,.compare-table td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4;}
+  .compare-table thead th{background:var(--cream);font-family:'Baloo 2';font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--navy-deep);font-weight:700;position:sticky;top:0;}
+  .compare-table tbody tr:nth-child(even) td{background:#FBF8F2;}
+  .compare-table th:first-child,.compare-table td:first-child{position:sticky;left:0;background:#fff;font-family:'Baloo 2';font-weight:700;color:var(--muted);min-width:112px;font-size:10.5px;z-index:1;box-shadow:1px 0 0 var(--line);}
+  .compare-table thead th:first-child{background:var(--cream);z-index:2;}
+  .compare-table tbody tr:nth-child(even) td:first-child{background:#F6F2E9;}
+  .compare-table td{color:var(--ink);min-width:150px;}
+
+  .hidden{display:none !important;}
+  .fade{animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+  .archived{opacity:.55;}
+  .archived .route-price,.archived .route-name{text-decoration:line-through;text-decoration-color:var(--muted);}
+
+  /* persistent state strip */
+  .snapshot-strip{position:sticky;bottom:0;left:0;right:0;background:var(--navy-deep);color:#fff;padding:10px 14px;font-family:'JetBrains Mono';font-size:9.5px;line-height:1.6;z-index:3;}
+  .snapshot-strip .lbl{font-family:'Baloo 2';font-size:8.5px;letter-spacing:.08em;color:#AFC1DE;display:block;margin-bottom:3px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="switcher">
+    <button class="active" data-m="a" onclick="showMoment('a')">Moment A — initial understanding</button>
+    <button data-m="b" onclick="showMoment('b')">Moment B — route decision</button>
+  </div>
+  <p class="demo-note">Toggle is for this walkthrough only — in the live product each moment arrives as its own WhatsApp update.</p>
+
+  <!-- MOMENT A -->
+  <div id="moment-a" class="frame-row">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="wa-head">
+          <div class="wa-avatar">S</div>
+          <div><div class="wa-name">Sourcy</div><div class="wa-sub">online</div></div>
+        </div>
+        <div class="wa-body">
+          <div class="bubble">Hi Asher — got your custom cap request. Quick recap and one question before we start supplier outreach 👇</div>
+          <div class="bubble">
+            <b>Confirmed:</b> custom cap · green · September launch · 50 units preferred.<br><br>
+            <b>Still open:</b> fabric, construction, visual match, sample price, feasibility — that's what we're about to find out.<br><br>
+            Rough range for a cap like this: <b>US$9–13/unit, 5–7 weeks</b>. Early read, not a quote.
+            <span class="bubble-link" onclick="goApp('a')">View project summary →</span>
+          </div>
+          <div class="bubble">One thing that could help: would <b>100 units</b> interest you if it improves price and delivery confidence?</div>
+          <div id="a-wa-choice" class="bubble self">
+            <div class="choice" style="margin-top:0;">
+              <button onclick="pickQty('wa','100')">Yes, 100</button>
+              <button onclick="pickQty('wa','50')">Keep at 50</button>
+              <button onclick="pickQty('wa','unsure')">Not sure</button>
+            </div>
+          </div>
+          <div id="a-wa-ack" class="bubble hidden"></div>
+          <div class="tap-hint">↑ tap a reply, or open the full summary</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="a-app">
+        <div class="app-head">
+          <div class="app-eyebrow">Moment A</div>
+          <div class="app-title">Initial project understanding</div>
+        </div>
+        <div class="app-body">
+
+          <div class="section-label"><span class="num">1</span>Recap confirmed information</div>
+          <div class="card">
+            <div class="row"><span class="k">Product</span><span class="badge confirmed">Confirmed</span></div>
+            <div class="row"><span class="k">Custom cap · Green</span><span class="v"></span></div>
+            <div class="row"><span class="k">September launch</span><span class="v"></span></div>
+            <div class="row"><span class="k">Quantity</span><span class="v" id="a-qty-display">50 (preferred)</span></div>
+          </div>
+
+          <div class="section-label"><span class="num">2</span>Open questions & assumptions</div>
+          <div class="card">
+            <div class="row"><span class="k">Fabric availability</span><span class="badge open">Open</span></div>
+            <div class="row"><span class="k">Panel / brim construction</span><span class="badge open">Open</span></div>
+            <div class="row"><span class="k">Visual match tolerance</span><span class="badge open">Open</span></div>
+            <div class="row"><span class="k">Sample price & treatment</span><span class="badge open">Open</span></div>
+            <div class="row"><span class="k">Feasibility</span><span class="badge open">Open</span></div>
+          </div>
+
+          <div class="section-label"><span class="num">3</span>Expectations on price & feasibility</div>
+          <div class="card">
+            <div class="estimate">$9 – $13 <span style="font-size:12px;color:var(--muted);font-weight:600;">/ unit</span></div>
+            <div class="estimate-note">5–7 weeks · category-level estimate, not final</div>
+          </div>
+
+          <div class="section-label"><span class="num">4</span>Provisional launch path</div>
+          <div class="card">
+            <div class="timeline" style="margin:0;">
+              <div class="tl-track"><div class="tl-fill" style="width:0%;"></div><div class="tl-marker" style="left:100%;"></div></div>
+              <div class="tl-labels"><span>Today</span><span style="color:var(--risk-fg);">Target: September</span></div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Evidence gathering → route decision → sample → production. 45-day runway from today.</div>
+          </div>
+
+          <div class="section-label"><span class="num">5</span>One meaningful next action</div>
+          <div class="card">
+            <div style="font-size:12.5px;line-height:1.5;">Would 100 units interest you if it improves pricing and delivery confidence?</div>
+            <div class="choice" id="a-app-choice">
+              <button onclick="pickQty('app','100')">Yes, 100</button>
+              <button onclick="pickQty('app','50')">Keep at 50</button>
+              <button onclick="pickQty('app','unsure')">Not sure</button>
+            </div>
+          </div>
+
+        </div>
+        <div class="snapshot-strip"><span class="lbl">Persistent state</span>Custom green cap · September · 50 units preferred · Open: fabric, construction, feasibility</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOMENT B -->
+  <div id="moment-b" class="frame-row hidden">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="wa-head">
+          <div class="wa-avatar">S</div>
+          <div><div class="wa-name">Sourcy</div><div class="wa-sub">online</div></div>
+        </div>
+        <div class="wa-body">
+          <div class="bubble">Update on your cap — we reached out to 20 manufacturers who could make something like this.</div>
+          <div class="bubble">Only <b>2 were a strong fit</b> for your design and quantity. Both asked to see a 360° video before they could quote — you sent that over, and both have now reviewed it.</div>
+          <div class="bubble">
+            There are two solid ways to build your cap from here, with different trade-offs on price and timeline. Worth ten minutes to compare before you decide.
+            <span class="bubble-link" onclick="goApp('b')">Compare the two routes →</span>
+          </div>
+          <div class="tap-hint">↑ this one's worth the full view — tap to open</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="b-app">
+        <div class="app-head">
+          <div class="app-eyebrow">Moment B</div>
+          <div class="app-title">Post-supplier route decision</div>
+        </div>
+        <div class="app-body">
+
+          <div id="b-precommit">
+            <div class="section-label"><span class="num">1</span>What changed, and why</div>
+            <div class="banner">
+              <div style="font-family:'Baloo 2';font-weight:700;font-size:11.5px;color:var(--navy-deep);margin-bottom:5px;">Supplier search results</div>
+              We reached out to <b>20 manufacturers</b> who could make a cap like yours. Only <b>2 were a strong fit</b> for your design and quantity — the rest either couldn't match the construction or don't take orders this small.
+            </div>
+            <div class="banner" style="margin-top:8px;">
+              <div style="font-family:'Baloo 2';font-weight:700;font-size:11.5px;color:var(--navy-deep);margin-bottom:5px;">What happened next</div>
+              Both of those 2 suppliers needed a 360° video before they could confirm construction, feasibility, or price — a photo alone wasn't enough. You sent it, they reviewed it, and that review is what unlocked the two routes below.
+            </div>
+
+            <div class="section-label"><span class="num">2</span>Confirmed vs. sample-dependent</div>
+            <div style="font-size:11px;color:var(--muted);margin:-2px 0 8px;">Everything below reflects that review — tagged so it's clear what's locked in vs. still pending a physical sample.</div>
+            <div class="route-grid">
+              <div class="route" id="route-a" onclick="pickRoute('A')">
+                <div class="route-name">Route A</div>
+                <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Closest match</div>
+                <div class="route-price">$12.50<span style="font-size:9.5px;color:var(--muted);"> /unit</span></div>
+                <span class="badge sample" style="margin-bottom:4px;">Sample-dep.</span>
+                <div class="route-meta">MOQ 50 · sample $80<br>Sample in 12 days<br>Production 28–35 days</div>
+                <div style="margin-top:6px;"><span class="badge risk">At risk</span></div>
+                <div class="route-meta" style="color:var(--risk-fg);">47–54 days — past your 45-day window</div>
+              </div>
+              <div class="route recommended" id="route-b" onclick="pickRoute('B')">
+                <div class="route-badge">Sourcy recommends</div>
+                <div class="route-name">Route B</div>
+                <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Simplified build</div>
+                <div class="route-price">$8.80<span style="font-size:9.5px;color:var(--muted);"> /unit</span></div>
+                <span class="badge sample" style="margin-bottom:4px;">Sample-dep.</span>
+                <div class="route-meta">MOQ 100 · sample $55 (credited)<br>Sample in 8 days<br>Production 22–28 days</div>
+                <div style="margin-top:6px;"><span class="badge confirmed">On track</span></div>
+                <div class="route-meta" style="color:var(--confirmed-fg);">37–43 days — fits, with buffer</div>
+              </div>
+            </div>
+
+            <div class="compare-toggle" onclick="toggleCompare()">
+              <span id="compare-toggle-text">See full attribute comparison</span>
+              <span id="compare-toggle-icon">▾</span>
+            </div>
+
+            <div id="compare-table-wrap" class="compare-table-wrap hidden">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Route A</th>
+                    <th>Route B</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Direction</td><td>✓ Closest match to reference</td><td>✓ Simplified construction</td></tr>
+                  <tr><td>MOQ</td><td>✓ 50 units</td><td>✓ 100 units</td></tr>
+                  <tr><td>Unit price</td><td>✓ $12.50</td><td>✓ $8.80</td></tr>
+                  <tr><td>Sample fee</td><td>✓ $80, non-refundable</td><td>✓ $55, credited to order</td></tr>
+                  <tr><td>Sample ready</td><td>✓ 12 calendar days</td><td>✓ 8 calendar days</td></tr>
+                  <tr><td>Production time</td><td>✓ 28–35 days</td><td>✓ 22–28 days</td></tr>
+                  <tr><td>Delivery</td><td>✓ ~7 days</td><td>✓ ~7 days</td></tr>
+                  <tr><td>Confidence</td><td>✓ Medium</td><td>✓ Medium–high</td></tr>
+                  <tr><td>Fits 45-day window</td><td><span class="badge risk">At risk</span><br><span style="font-size:9.5px;">47–54 days total</span></td><td><span class="badge confirmed">On track</span><br><span style="font-size:9.5px;">37–43 days total</span></td></tr>
+                  <tr><td>Main trade-off</td><td style="font-style:italic;color:var(--muted);">Best visual fidelity, tight timeline, fabric consistency unproven</td><td style="font-style:italic;color:var(--muted);">Lower price and risk, visible construction difference</td></tr>
+                </tbody>
+              </table>
+              <div style="font-size:9.5px;color:var(--muted);padding:8px 12px;border-top:1px dashed var(--line);">Scroll sideways to see both routes · all figures supplier-indicated, confirmed after physical sample</div>
+            </div>
+
+            <div class="section-label"><span class="num">3</span>Route A vs Route B, at a glance</div>
+            <div class="card" style="margin-bottom:10px;">
+              <div class="timeline" style="margin:0;">
+                <div class="tl-title">45-day launch runway</div>
+                <div class="tl-track"><div class="tl-fill" style="width:84%;"></div><div class="tl-marker" style="left:100%;"></div></div>
+                <div class="tl-labels"><span>Day 0</span><span style="color:var(--risk-fg);">Day 45 — target</span></div>
+              </div>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:6px;">Route B lands inside the window with room for one revision. Route A needs 47–54 days before any revision.</div>
+            </div>
+
+            <div class="section-label"><span class="num">4</span>Sourcy's recommendation</div>
+            <div class="reco"><b>If your September launch is fixed, Route B is the safer recommendation</b> — it fits your 45-day runway with room for one revision. <b>If visual fidelity is non-negotiable, Route A remains viable</b> — but only if you're comfortable accepting the schedule risk that comes with it.</div>
+
+            <div class="section-label"><span class="num">5</span>One CTA, one dated next step</div>
+            <button class="cta" id="b-cta" onclick="confirmRoute()" disabled>Select a route to continue</button>
+            <div class="cta-note">Selecting a route starts the sample immediately.</div>
+          </div>
+
+          <div id="b-postcommit" class="hidden fade">
+            <div class="banner" style="border-left-color:var(--confirmed-fg);"><b>Route B confirmed.</b> We're placing your sample order with the supplier now.</div>
+            <div class="card" style="margin-top:12px;">
+              <div class="row"><span class="k" style="font-family:'Baloo 2';font-weight:700;">Committed route</span><span class="badge confirmed">Confirmed</span></div>
+              <div class="row"><span class="k">Route</span><span class="v">B — simplified build</span></div>
+              <div class="row"><span class="k">Price</span><span class="v">$8.80/unit</span></div>
+              <div class="row"><span class="k">Sample fee</span><span class="v">$55, credited</span></div>
+            </div>
+            <div class="card" style="margin-top:10px;">
+              <div style="font-family:'Baloo 2';font-weight:700;font-size:12.5px;color:var(--navy-deep);margin-bottom:6px;">Dated next step</div>
+              <div class="row"><span class="k">Sample ready by</span><span class="v">Aug 12</span></div>
+              <div class="row"><span class="k">Your review window</span><span class="v">Aug 12–15</span></div>
+              <div class="row"><span class="k">Production starts</span><span class="v">on approval</span></div>
+              <div class="row"><span class="k">Delivery estimate</span><span class="v">~7 days after</span></div>
+            </div>
+            <div class="card archived" style="margin-top:10px;">
+              <div style="font-family:'Baloo 2';font-weight:700;font-size:11px;color:var(--muted);margin-bottom:4px;">Path not taken</div>
+              <div class="row"><span class="k route-name">Route A</span><span class="v route-price">$12.50/unit</span></div>
+            </div>
+            <div class="cta-note">Nothing needed from you right now — we'll message when the sample is ready.</div>
+          </div>
+
+        </div>
+        <div class="snapshot-strip"><span class="lbl">Persistent state</span><span id="b-snapshot">Custom green cap · September · 2 viable routes · Route: Not selected · Recommendation: Route B</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showMoment(m){
+  document.getElementById('moment-a').classList.toggle('hidden', m!=='a');
+  document.getElementById('moment-b').classList.toggle('hidden', m!=='b');
+  document.querySelectorAll('.switcher button').forEach(b=>b.classList.toggle('active', b.dataset.m===m));
+}
+function goApp(m){
+  const target = m==='a' ? document.getElementById('a-app') : document.getElementById('b-app');
+  target.scrollIntoView({behavior:'smooth', block:'nearest'});
+  target.closest('.phone').style.borderColor = 'var(--rust)';
+  setTimeout(()=>{ target.closest('.phone').style.borderColor = 'var(--navy-deep)'; }, 600);
+}
+function pickQty(source, val){
+  const label = val==='100' ? '100 (flagged as open)' : val==='50' ? '50 (confirmed)' : '50 (undecided)';
+  document.getElementById('a-qty-display').textContent = label;
+  document.querySelectorAll('.choice button').forEach(b=>{
+    b.classList.toggle('picked', b.textContent.toLowerCase().includes(val==='100'?'100':val==='50'?'keep':'not sure'));
+  });
+  const ack = document.getElementById('a-wa-ack');
+  ack.classList.remove('hidden'); ack.classList.add('fade');
+  ack.textContent = val==='100' ? "Noted — we'll factor 100 units into supplier outreach." : val==='50' ? "Got it, staying at 50 units." : "No problem, we'll check back once real numbers are in.";
+}
+let selectedRoute = null;
+function toggleCompare(){
+  const wrap = document.getElementById('compare-table-wrap');
+  const label = document.getElementById('compare-toggle-text');
+  const toggle = wrap.previousElementSibling;
+  const isHidden = wrap.classList.contains('hidden');
+  wrap.classList.toggle('hidden');
+  toggle.classList.toggle('open', isHidden);
+  label.textContent = isHidden ? 'Hide full attribute comparison' : 'See full attribute comparison';
+}
+function pickRoute(r){
+  selectedRoute = r;
+  document.getElementById('route-a').classList.toggle('selected', r==='A');
+  document.getElementById('route-b').classList.toggle('selected', r==='B');
+  const cta = document.getElementById('b-cta');
+  cta.disabled = false;
+  cta.textContent = r==='A' ? 'Select Route A & pay $80 sample fee' : 'Select Route B & pay $55 sample fee';
+  document.getElementById('b-snapshot').textContent = `Custom green cap · September · 2 viable routes · Route: ${r} selected (pending) · Recommendation: Route B`;
+}
+function confirmRoute(){
+  if(!selectedRoute) return;
+  document.getElementById('b-precommit').classList.add('hidden');
+  document.getElementById('b-postcommit').classList.remove('hidden');
+  document.getElementById('b-snapshot').textContent = `Custom green cap · September · Route: ${selectedRoute} confirmed · Sample: in development · Next: sample review Aug 12`;
+}
+</script>
+</body>
+</html>
